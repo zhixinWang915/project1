@@ -105,7 +105,9 @@ def run_graph_task(task_id: str, local_dir: str, local_file_path: str):
     except Exception as e:
         # 5. 捕获全流程异常，更新任务全局状态为：失败，并记录错误日志（含堆栈）
         update_task_status(task_id, "failed")
-        logger.error(f"[{task_id}] LangGraph全流程执行失败，异常信息：{str(e)}", exc_info=True)
+        logger.opt(exception=True).error(
+            "[{}] LangGraph全流程执行失败，异常信息：{}", task_id, str(e)
+        )
 
 
 # --------------------------

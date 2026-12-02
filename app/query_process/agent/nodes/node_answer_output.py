@@ -1,6 +1,8 @@
 import sys
+import os
 from app.utils.task_utils import add_running_task, add_done_task, set_task_result
 from app.utils.sse_utils import push_to_session, SSEEvent
+from app.utils.token_utils import estimate_tokens, truncate_text_to_tokens
 from app.query_process.agent.state import QueryGraphState
 from app.core.logger import logger
 from app.core.load_prompt import load_prompt
@@ -9,7 +11,10 @@ from app.clients.mongo_history_utils import save_chat_message
 import re
 
 _IMAGE_BLOCK_MARKER = "【图片】"
-MAX_CONTEXT_CHARS = 12000
+# Prompt 总量预算（token 估算值，可用 .env 覆盖）
+MAX_CONTEXT_TOKENS = int(os.getenv("MAX_CONTEXT_TOKENS", "10000"))
+# 历史对话独立预算：保证历史再长也不会挤掉检索资料
+ANSWER_HISTORY_MAX_TOKENS = int(os.getenv("ANSWER_HISTORY_MAX_TOKENS", "2500"))
 
 def step_1_check_answer(state) -> bool:
   """
@@ -35,32 +40,13 @@ def step_1_check_answer(state) -> bool:
 # 【图片】
 # http://local-server/images/panel_view.jpg
 # http://local-server/images/button_detail.jpg
-def step_2_construct_prompt(state: QueryGraphState) -> str:
+def _format_docs_for_prompt(reranked_docs, budget_tokens):
   """
-  第一阶段：构建 Prompt
-  根据state中的问题、重新问题、历史对话、提问商品（item_names）、 重排内容 组织prompt
-  """
-  # 1. 获取相关信息
-  original_query = state.get("original_query", "")
-  rewritten_query = state.get("rewritten_query", "")
-  # 优先使用重写后的问题
-  question = rewritten_query if rewritten_query else original_query
-  history = state.get("history", [])
-  item_names = state.get("item_names", [])
-  reranked_docs = state.get("reranked_docs") or []
+  把重排后的文档拼成 prompt 片段，按 token 预算截断。
 
-  # 2 从重排内容中，提取为资料字符串，不可超过限额
-  # 优先使用结构化 reranked_docs（包含 source/chunk_id/url/score），便于约束与引用
-  # ---------------------------------------------------------
-  # 逻辑解释：
-  # 1. 遍历重排序后的文档列表 (reranked_docs)，这些文档已经按相关性从高到低排序。
-  # 2. 对每个文档提取关键信息 (text, source, chunk_id, url, title, score)。
-  # 3. 构造 "元数据头 + 正文" 格式的字符串，例如：
-  #    "[1] [local] [chunk_id=123] [score=0.95] [title=操作手册]
-  #     这里是文档的正文内容..."
-  # 4. 累加字符长度，如果超过 MAX_CONTEXT_CHARS (如 12000 字符)，则停止添加，
-  #    确保 Prompt 长度在 LLM 的处理范围内，避免 Token 溢出。
-  # ---------------------------------------------------------
+  - 文档按相关性降序，优先保留前面的；
+  - 单条文档超预算时做一次截断，避免"一个字都放不进去"。
+  """
   docs = []
   used = 0
   for i, doc in enumerate(reranked_docs, start=1):
@@ -81,44 +67,122 @@ def step_2_construct_prompt(state: QueryGraphState) -> str:
     if url:
       meta_parts.append(f"[url={url}]")
     if score is not None:
-      # 保留四位小数
       meta_parts.append(f"[score={float(score):.4f}]")
     if title:
       meta_parts.append(f"[title={title}]")
-    doc = " ".join(meta_parts) + "\n" + text
-    if used + len(doc) > MAX_CONTEXT_CHARS:
+    header = " ".join(meta_parts)
+
+    cost = estimate_tokens(header) + estimate_tokens(text) + 4
+    if used + cost > budget_tokens:
+      remaining = budget_tokens - used - estimate_tokens(header) - 4
+      if remaining > 60:
+        truncated = truncate_text_to_tokens(text, remaining)
+        if truncated:
+          docs.append(header + "\n" + truncated)
       break
-    docs.append(doc)
-    # 计算使用长度！ + 2 两个\n\n
-    used += len(doc) + 2
-  context_str = "\n\n".join(docs) if docs else "无参考内容"
+
+    docs.append(header + "\n" + text)
+    used += cost
+
+  return ("\n\n".join(docs) if docs else "无参考内容"), used
 
 
-  # 3. 格式化 History (历史对话)
-  # ---------------------------------------------------------
-  # 逻辑解释：
-  # 1. 遍历历史对话记录 (history)。
-  # 2. 将每轮对话格式化为 "用户: ... \n 助手: ..." 的文本块。
-  # 3. 同样进行长度累加判断 (used)，确保历史记录+参考文档的总长度不超过 MAX_CONTEXT_CHARS。
-  #    注意：这里的 used 变量是接着上面处理文档后的长度继续累加的，
-  #    意味着如果文档占用了太多 Token，历史记录可能会被截断或完全丢弃。
-  # ---------------------------------------------------------
-  history_str = ""
-  if history:
-    for msg in history:
-      # 修正：MongoDB存储格式为 {"role": "user"/"assistant", "text": "..."}
-      role = msg.get("role")
-      text = msg.get("text")
-      if role == "user" and text:
-        history_str += f"用户: {text}\n"
-      elif role == "assistant" and text:
-        history_str += f"助手: {text}\n"
-        
-      used += len(history_str) + 2
-      if used > MAX_CONTEXT_CHARS:
-        break
-  else:
-    history_str = "无历史对话"
+def _format_history_for_prompt(history, summary, budget_tokens):
+  """
+  把历史对话拼成 prompt 片段。
+
+  规则（按优先级）：
+  1. 最近一条用户消息必须保留（追问的指代对象通常就在这句里），超预算则截断；
+  2. 其余消息从新到旧填充，直到预算用完；
+  3. 最后按时间正序输出，并在最前面附上「更早对话摘要」。
+  """
+  items = [
+    (i, m) for i, m in enumerate(history or [])
+    if (m.get("text") or "").strip()
+  ]
+  if not items:
+    base = f"【更早对话摘要】{summary}\n" if summary else "无历史对话"
+    return base, estimate_tokens(base)
+
+  chosen = {}
+  used = 0
+
+  def _add(idx, msg):
+    nonlocal used
+    role = "用户" if msg.get("role") == "user" else "助手"
+    text = (msg.get("text") or "").strip()
+    line = f"{role}: {text}\n"
+    cost = estimate_tokens(line)
+
+    remaining = budget_tokens - used
+    if remaining <= 0:
+      return False
+    if cost > remaining:
+      text = truncate_text_to_tokens(text, max(1, remaining - 6))
+      if not text:
+        return False
+      line = f"{role}: {text}\n"
+      cost = estimate_tokens(line)
+
+    chosen[idx] = line
+    used += cost
+    return True
+
+  # 1) 先定位最近一条用户消息
+  last_user_idx = None
+  for i, m in reversed(items):
+    if m.get("role") == "user":
+      last_user_idx = i
+      break
+
+  # 2) 优先放最近一条用户消息，再从新到旧补其余消息
+  order = []
+  if last_user_idx is not None:
+    order.append(last_user_idx)
+  for i, _ in reversed(items):
+    if i != last_user_idx:
+      order.append(i)
+
+  for idx in order:
+    if not _add(idx, history[idx]):
+      break
+
+  ordered = [chosen[i] for i in sorted(chosen)]
+  history_str = "".join(ordered) if ordered else "无历史对话"
+  if summary:
+    history_str = f"【更早对话摘要】{summary}\n" + history_str
+    used += estimate_tokens(summary) + 4
+
+  return history_str, used
+
+
+def step_2_construct_prompt(state: QueryGraphState) -> str:
+  """
+  第一阶段：构建 Prompt
+  根据 state 中的问题、改写问题、历史对话/摘要、提问商品（item_names）、重排内容组织 prompt。
+
+  预算策略（按 token 估算，可用环境变量覆盖）：
+  - 历史部分独立限额 ANSWER_HISTORY_MAX_TOKENS，保证再长的历史也不会挤掉检索资料；
+  - 检索资料使用剩余预算，避免"资料越多、越记不住上下文"。
+  """
+  # 1. 获取相关信息
+  original_query = state.get("original_query", "")
+  rewritten_query = state.get("rewritten_query", "")
+  # 优先使用重写后的问题
+  question = rewritten_query if rewritten_query else original_query
+  history = state.get("history", [])
+  history_summary = state.get("history_summary", "") or ""
+  item_names = state.get("item_names", [])
+  reranked_docs = state.get("reranked_docs") or []
+
+  # 2. 先格式化历史（含滚动摘要），拿到实际占用
+  history_str, history_tokens = _format_history_for_prompt(
+    history, history_summary, ANSWER_HISTORY_MAX_TOKENS
+  )
+
+  # 3. 剩余预算给检索资料（至少保留 1000 token）
+  docs_budget = max(1000, MAX_CONTEXT_TOKENS - history_tokens)
+  context_str, docs_tokens = _format_docs_for_prompt(reranked_docs, docs_budget)
 
   # 4. 格式化 Item Names (提问商品)
   item_names_str = ", ".join(item_names) if item_names else "无指定商品"
@@ -131,7 +195,10 @@ def step_2_construct_prompt(state: QueryGraphState) -> str:
     question=question
   )
 
-  logger.info(f"组装后的提示词为：{prompt}")
+  logger.info(
+    f"Prompt 组装完成：资料 {docs_tokens} tokens（{len(reranked_docs)} 条候选），"
+    f"历史 {history_tokens} tokens，总计约 {estimate_tokens(prompt)} tokens"
+  )
 
   return prompt
 

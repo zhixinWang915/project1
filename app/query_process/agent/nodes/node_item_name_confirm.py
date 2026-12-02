@@ -8,7 +8,15 @@ from langchain_core.messages import SystemMessage, HumanMessage
 from app.core.load_prompt import load_prompt
 from app.query_process.agent.state import QueryGraphState
 from app.utils.task_utils import add_running_task, add_done_task
-from app.clients.mongo_history_utils import get_recent_messages, save_chat_message, update_message_item_names
+from app.clients.mongo_history_utils import (
+    get_recent_turns,
+    get_messages_between,
+    get_session_summary,
+    upsert_session_summary,
+    save_chat_message,
+    update_message_item_names,
+)
+from app.utils.token_utils import estimate_tokens, trim_history_to_tokens
 from app.lm.lm_utils import get_llm_client
 from app.lm.embedding_utils import generate_embeddings
 from app.clients.milvus_utils import get_milvus_client, create_hybrid_search_requests, hybrid_search
@@ -17,13 +25,128 @@ from app.core.logger import logger
 
 load_dotenv(find_dotenv())
 
+# -----------------------------
+# 多轮记忆配置（可用 .env 覆盖）
+# -----------------------------
+# 取最近多少轮对话作为上下文
+HISTORY_MAX_TURNS = int(os.getenv("HISTORY_MAX_TURNS", "8"))
+# 抽取/改写时历史部分最多占多少 token
+EXTRACT_HISTORY_MAX_TOKENS = int(os.getenv("EXTRACT_HISTORY_MAX_TOKENS", "3000"))
+# 滑出窗口的旧消息累计多少条才触发一次滚动摘要
+SUMMARY_TRIGGER_MSGS = int(os.getenv("SUMMARY_TRIGGER_MSGS", "6"))
+# 单次摘要最多处理多少条旧消息
+SUMMARY_MAX_MSGS = int(os.getenv("SUMMARY_MAX_MSGS", "40"))
+# 摘要正文最大字符数
+SUMMARY_MAX_CHARS = int(os.getenv("SUMMARY_MAX_CHARS", "600"))
 
-def step_3_extract_info(query: str, history: List[Dict]) -> Dict:
+# 追问类问题的线索词：用于"没抽到商品名"时的兜底判断
+_FOLLOWUP_HINTS = (
+    "这个", "那个", "这台", "这款", "它", "那", "呢", "还有",
+    "多少钱", "怎么样", "可以吗", "吗", "是不是", "有没有",
+)
+
+
+def _build_history_text(history: List[Dict], history_summary: str = "") -> str:
+    """把历史消息 + 滚动摘要拼成给 LLM 的文本。"""
+    parts = []
+    if history_summary:
+        parts.append(f"【更早对话摘要】{history_summary}")
+    for msg in history:
+        text = (msg.get("text") or "").strip()
+        if not text:
+            continue
+        parts.append(f"{msg.get('role', 'unknown')}: {text}")
+    return "\n".join(parts)
+
+
+def _looks_like_followup(query: str) -> bool:
+    """粗略判断当前问题是否像"接着上一轮说的追问"。"""
+    q = (query or "").strip()
+    if not q:
+        return False
+    if len(q) <= 12:
+        return True
+    return any(hint in q for hint in _FOLLOWUP_HINTS)
+
+
+def _fallback_item_names(history: List[Dict]) -> List[str]:
+    """
+    兜底商品名：只看「最近一条用户消息」。
+
+    - 上一轮有商品名 → 沿用；
+    - 上一轮没有（说明那一轮是别的话题、或没确认到型号）→ 返回空，**绝不继续向前追溯**。
+      否则跨话题时会把更早的型号（比如先问的手机）错误套到当前问题上。
+    """
+    for msg in reversed(history):
+        if msg.get("role") != "user":
+            continue
+        names = msg.get("item_names") or []
+        if isinstance(names, str):
+            names = [names]
+        return [n.strip() for n in names if isinstance(n, str) and n.strip()]
+    return []
+
+
+def _refresh_history_summary(session_id: str, history: List[Dict]) -> str:
+    """
+    增量刷新「滚动摘要」：把已经滑出当前窗口、且尚未被摘要的旧消息压缩成一段摘要。
+
+    - 没有新的旧消息时直接返回已存摘要，不产生 LLM 调用；
+    - 任何失败都降级为「沿用旧摘要」，不影响主流程。
+    """
+    if not history:
+        return get_session_summary(session_id).get("summary", "")
+
+    stored = get_session_summary(session_id)
+    summary = stored.get("summary", "") or ""
+    covered_ts = float(stored.get("covered_ts", 0) or 0)
+
+    try:
+        window_start_ts = float(history[0].get("ts") or 0)
+    except (TypeError, ValueError):
+        window_start_ts = 0.0
+    if window_start_ts <= covered_ts:
+        return summary
+
+    older = get_messages_between(session_id, covered_ts, window_start_ts, limit=SUMMARY_MAX_MSGS)
+    if len(older) < SUMMARY_TRIGGER_MSGS:
+        return summary
+
+    try:
+        dialogue = "\n".join(
+            f"{m.get('role', 'unknown')}: {(m.get('text') or '').strip()[:200]}"
+            for m in older
+            if (m.get("text") or "").strip()
+        )
+        if not dialogue:
+            return summary
+
+        prompt = load_prompt(
+            "history_summary",
+            old_summary=summary or "无",
+            dialogue=dialogue,
+        )
+        response = get_llm_client().invoke(prompt)
+        new_summary = (getattr(response, "content", "") or "").strip()
+        if not new_summary:
+            return summary
+
+        new_summary = new_summary[:SUMMARY_MAX_CHARS]
+        upsert_session_summary(session_id, new_summary, float(older[-1].get("ts") or 0))
+        logger.info(f"历史摘要已更新，覆盖 {len(older)} 条旧消息，长度 {len(new_summary)} 字符")
+        return new_summary
+    except Exception as e:
+        logger.warning(f"历史摘要刷新失败，沿用旧摘要: {e}")
+        return summary
+
+
+def step_3_extract_info(query: str, history: List[Dict], history_summary: str = "") -> Dict:
     """
     利用LLM从当前问题以及历史会话中提取出主要询问的商品名称item_names（可多个，JSON列表形式）
     若商品名不够明确则返回空列表，同时根据上下文重新改写问题，保证问题独立完整
     :param query: 字符串 - 用户当前原始查询问题（如："这个多少钱？"）
-    :param history: 列表[字典] - 近期会话历史
+    :param history: 列表[字典] - 近期会话历史（已按 token 预算裁剪）
+    :param history_summary: 字符串 - 更早对话的滚动摘要（可为空）
     :return: 字典 - 提取结果，格式：{"item_names": [], "rewritten_query": ""}
     """
     logger.info("Step 3: 开始提取信息 (LLM)")
@@ -31,12 +154,13 @@ def step_3_extract_info(query: str, history: List[Dict]) -> Dict:
     # 1. 初始化准备
     client = get_llm_client(json_mode=True)
     
-    # 构造历史对话文本
-    history_text = ""
-    for msg in history:
-        history_text += f"{msg.get('role', 'unknown')}: {msg.get('text', '')}\n"
+    # 构造历史对话文本（滚动摘要 + 最近若干轮）
+    history_text = _build_history_text(history, history_summary)
     
-    logger.info(f"Step 3: 历史上下文构建完成，长度: {len(history_text)} 字符")
+    logger.info(
+        f"Step 3: 历史上下文构建完成，长度: {len(history_text)} 字符 / "
+        f"约 {estimate_tokens(history_text)} tokens"
+    )
 
     # 2. 加载提示词
     try:
@@ -69,8 +193,17 @@ def step_3_extract_info(query: str, history: List[Dict]) -> Dict:
             result["item_names"] = []
         if "rewritten_query" not in result:
             result["rewritten_query"] = query
+        # 话题字段兜底：模型没输出时按"未切换话题、无主题"处理
+        if "topic" not in result:
+            result["topic"] = ""
+        if "topic_changed" not in result:
+            result["topic_changed"] = False
             
-        logger.info(f"Step 3: 提取结果解析成功 - 商品名: {result['item_names']}, 重写问题: {result['rewritten_query']}")
+        logger.info(
+            f"Step 3: 提取结果解析成功 - 商品名: {result['item_names']}, "
+            f"重写问题: {result['rewritten_query']}, "
+            f"主题: {result.get('topic', '')}, 话题切换: {result.get('topic_changed', False)}"
+        )
         return result
 
     except Exception as e:
@@ -320,18 +453,40 @@ def node_item_name_confirm(state: QueryGraphState) -> QueryGraphState:
     # 标记任务开始
     add_running_task(session_id, "node_item_name_confirm", is_stream)
 
-    # 1. 获取历史记录
-    history = get_recent_messages(session_id, limit=10)
-    logger.info(f"Node: 获取到 {len(history)} 条历史消息")
+    # 1. 获取历史记录：按「轮次」取最近 N 轮，再用 token 预算裁剪
+    raw_history = get_recent_turns(session_id, max_turns=HISTORY_MAX_TURNS)
+    # 1.1 刷新滚动摘要（把已经滑出窗口的旧消息压缩掉）
+    history_summary = _refresh_history_summary(session_id, raw_history)
+    # 1.2 按 token 预算裁剪，保证抽取提示词不会因为长回答而爆掉
+    history = trim_history_to_tokens(raw_history, EXTRACT_HISTORY_MAX_TOKENS)
+    logger.info(
+        f"Node: 获取到 {len(raw_history)} 条历史消息，按预算保留 {len(history)} 条，"
+        f"滚动摘要 {len(history_summary)} 字符"
+    )
 
     # 2. 保存用户当前消息 (初始保存，后续 step 7 会更新)
     message_id = save_chat_message(session_id, "user", original_query, "", state.get("item_names", []))
     logger.debug(f"Node: 用户消息已初始保存, ID: {message_id}")
 
     # 3. 提取信息
-    extract_res = step_3_extract_info(original_query, history)
+    extract_res = step_3_extract_info(original_query, history, history_summary)
     item_names = extract_res.get("item_names", [])
     rewritten_query = extract_res.get("rewritten_query", original_query)
+    topic = (extract_res.get("topic") or "").strip()
+    topic_changed = bool(extract_res.get("topic_changed", False))
+    item_names_source = "llm"
+
+    # 3.1 兜底：仅在「像追问」且「没有换话题」时，才沿紧邻的上一轮取商品名
+    if not item_names and _looks_like_followup(original_query) and not topic_changed:
+        fallback_names = _fallback_item_names(history)
+        if fallback_names:
+            item_names = fallback_names
+            item_names_source = "history_fallback"
+            logger.info(f"Node: 未抽取到商品名，按上一轮上下文兜底 -> {item_names}（topic={topic}）")
+    elif not item_names and topic_changed:
+        logger.info(f"Node: 检测到话题切换（topic={topic}），不沿用上一轮商品名")
+    state["item_names_source"] = item_names_source
+    state["topic"] = topic
     
     # 更新 State 中的 rewrite_query
     state["rewritten_query"] = rewritten_query
@@ -351,8 +506,9 @@ def node_item_name_confirm(state: QueryGraphState) -> QueryGraphState:
     # 7. 写入最终历史
     final_state = step_7_write_history(state, session_id, history, rewritten_query, message_id)
 
-    # 将 history 存入 state，供后续节点（如 node_answer_output）使用
+    # 将 history / 摘要存入 state，供后续节点（如 node_answer_output）使用
     final_state["history"] = history
+    final_state["history_summary"] = history_summary
 
     # 标记任务完成
     add_done_task(session_id, "node_item_name_confirm", is_stream)

@@ -318,7 +318,9 @@ def node_pdf_to_md(state: ImportGraphState) -> ImportGraphState:
 
     except Exception as e:
         # 异常日志分级，精准提示配置问题
-        logger.error(f"【{func_name}】PDF转MD流程执行失败：{str(e)}", exc_info=True)
+        logger.opt(exception=True).error(
+            "【{}】PDF转MD流程执行失败：{}", func_name, str(e)
+        )
         raise  # 抛出异常，终止工作流
     finally:
 

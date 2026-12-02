@@ -26,5 +26,8 @@ class QueryGraphState(TypedDict):
     # 辅助信息
     item_names: List[str]  # 提取出的商品名称
     rewritten_query: str  # 改写后的问题
-    history: list  # 历史对话记录
+    history: list  # 历史对话记录（按 token 预算裁剪后的最近若干轮）
+    history_summary: str  # 更早对话的滚动摘要（滑出窗口的部分）
+    item_names_source: str  # 商品名来源：llm / history_fallback
+    topic: str  # 当前问题在聊的主题（由抽取模型给出）
     is_stream: bool  # 是否流式输出标记

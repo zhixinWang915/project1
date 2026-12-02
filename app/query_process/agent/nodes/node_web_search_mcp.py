@@ -34,7 +34,7 @@ async def mcp_call(query):
         name="search_mcp",
         params={
             "url": mcp_config.mcp_base_url,
-            "headers": {"Authorization": mcp_config.api_key},
+            "headers": {"Authorization": f"Bearer {mcp_config.api_key}"},
             "timeout": 300,
             "sse_read_timeout": 300
         }
