@@ -303,7 +303,7 @@ def upload_to_minio(minio_client: Minio, local_path: str, object_name: str) -> s
         # 构造MinIO基础访问URL
         base_url = f"{protocol}://{minio_config.endpoint}/{minio_config.bucket_name}"
         # 拼接完整图片访问URL base_url 后面带 / 中间直接两个字符串拼接即可
-        img_url = f"{base_url}{object_name}"
+        img_url = f"{base_url.rstrip('/')}/{object_name.lstrip('/')}"
         logger.info(f"图片上传成功，访问URL：{img_url}")
         return img_url
     except Exception as e:
