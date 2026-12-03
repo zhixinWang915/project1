@@ -1,0 +1,2041 @@
+2026-12-03 14:29:05.902 | INFO     | node_item_name_confirm.py:node_item_name_confirm:447  - >>> node_item_name_confirm: 开始处理
+2026-12-03 14:44:31.741 | INFO     | node_item_name_confirm.py:node_item_name_confirm:447  - >>> node_item_name_confirm: 开始处理
+2026-12-03 14:44:31.834 | INFO     | node_item_name_confirm.py:node_item_name_confirm:462  - Node: 获取到 11 条历史消息，按预算保留 11 条，滚动摘要 0 字符
+2026-12-03 14:44:31.846 | DEBUG    | node_item_name_confirm.py:node_item_name_confirm:469  - Node: 用户消息已初始保存, ID: 6b110fcf2a7a24338220a80b
+2026-12-03 14:44:31.847 | INFO     | node_item_name_confirm.py:step_3_extract_info:152  - Step 3: 开始提取信息 (LLM)
+2026-12-03 14:44:31.849 | INFO     | lm_utils.py         :get_llm_client :44   - [LLM客户端] 开始初始化新实例：模型=qwen3.8-flash，JSON模式=True
+2026-12-03 14:44:31.855 | DEBUG    | lm_utils.py         :get_llm_client :54   - [LLM客户端] 已开启JSON输出模式，模型将返回标准JSON结构
+2026-12-03 14:44:32.684 | INFO     | lm_utils.py         :get_llm_client :71   - [LLM客户端] 实例初始化成功并缓存：模型=qwen3.8-flash，JSON模式=True
+2026-12-03 14:44:32.686 | INFO     | node_item_name_confirm.py:step_3_extract_info:160  - Step 3: 历史上下文构建完成，长度: 3999 字符 / 约 1843 tokens
+2026-12-03 14:44:32.695 | DEBUG    | load_prompt.py      :load_prompt    :25   - 提示词渲染成功，替换变量：['history_text', 'query']
+2026-12-03 14:44:32.702 | DEBUG    | node_item_name_confirm.py:step_3_extract_info:169  - Step 3: 提示词加载成功，Prompt长度: 4682
+2026-12-03 14:44:32.703 | INFO     | node_item_name_confirm.py:step_3_extract_info:180  - Step 3: 正在调用 LLM 进行提取...
+2026-12-03 14:44:34.351 | DEBUG    | node_item_name_confirm.py:step_3_extract_info:183  - Step 3: LLM 原始响应: {
+    "item_names": ["H3C MER系列路由器"],
+    "rewritten_query": "这份手册是否明确说明 H3C MER 系列路由器支持 Wi-Fi 7？请只根据手册回答。如果没有明确依据，请说明无法确认。",
+    "topic": "H3C MER系列路由器的Wi-Fi 7支持情况",
+    "topic_changed": false
+}
+2026-12-03 14:44:34.353 | INFO     | node_item_name_confirm.py:step_3_extract_info:202  - Step 3: 提取结果解析成功 - 商品名: ['H3C MER系列路由器'], 重写问题: 这份手册是否明确说明 H3C MER 系列路由器支持 Wi-Fi 7？请只根据手册回答。如果没有明确依据，请说明无法确认。, 主题: H3C MER系列路由器的Wi-Fi 7支持情况, 话题切换: False
+2026-12-03 14:44:34.354 | INFO     | node_item_name_confirm.py:step_4_vectorize_and_query:218  - Step 4: 开始向量化检索，目标商品: ['H3C MER系列路由器']
+2026-12-03 14:44:34.410 | INFO     | milvus_utils.py     :get_milvus_client:27   - Milvus客户端连接成功
+2026-12-03 14:44:34.418 | INFO     | node_item_name_confirm.py:step_4_vectorize_and_query:232  - Step 4: 正在生成 Embedding (Dense + Sparse)...
+2026-12-03 14:44:34.420 | INFO     | embedding_utils.py  :generate_embeddings:63   - 开始为1条文本生成混合向量嵌入
+2026-12-03 14:44:34.421 | INFO     | embedding_utils.py  :get_bge_m3_ef  :26   - 开始初始化BGE-M3模型
+2026-12-03 14:44:36.493 | SUCCESS  | embedding_utils.py  :get_bge_m3_ef  :44   - BGE-M3模型初始化成功，已开启原生L2归一化
+2026-12-03 14:44:37.421 | DEBUG    | embedding_utils.py  :generate_embeddings:69   - 模型编码完成，开始解析稀疏向量格式，共1条
+2026-12-03 14:44:37.422 | SUCCESS  | embedding_utils.py  :generate_embeddings:91   - 1条文本向量生成完成，格式已适配工业级使用
+2026-12-03 14:44:37.425 | INFO     | node_item_name_confirm.py:step_4_vectorize_and_query:234  - Step 4: 向量生成完成，开始 Milvus 搜索 (Collection: kb_item_names)
+2026-12-03 14:44:37.486 | INFO     | milvus_utils.py     :hybrid_search  :192  - Milvus混合搜索完成，集合[kb_item_names]共检索到1条结果
+2026-12-03 14:44:37.487 | DEBUG    | node_item_name_confirm.py:step_4_vectorize_and_query:272  - Step 4: 'H3C MER系列路由器' 匹配项: H3CMER系列路由器 (Score: 0.8532)
+2026-12-03 14:44:37.489 | INFO     | node_item_name_confirm.py:step_4_vectorize_and_query:278  - Step 4: 商品 'H3C MER系列路由器' 检索完成，找到 1 个匹配项
+2026-12-03 14:44:37.489 | INFO     | node_item_name_confirm.py:step_5_align_item_names:294  - Step 5: 开始对齐商品名 (Score Analysis)
+2026-12-03 14:44:37.491 | INFO     | node_item_name_confirm.py:step_5_align_item_names:312  - Step 5: 'H3C MER系列路由器' Top匹配: H3CMER系列路由器(0.853)
+2026-12-03 14:44:37.492 | INFO     | node_item_name_confirm.py:step_5_align_item_names:322  - Step 5: 规则A命中 (Single High) -> 确认: H3CMER系列路由器
+2026-12-03 14:44:37.494 | INFO     | node_item_name_confirm.py:step_5_align_item_names:357  - Step 5: 对齐结果: {'confirmed_item_names': ['H3CMER系列路由器'], 'options': []}
+2026-12-03 14:44:37.497 | INFO     | node_item_name_confirm.py:step_6_check_confirmation:365  - Step 6: 检查确认状态并更新 State
+2026-12-03 14:44:37.497 | INFO     | node_item_name_confirm.py:step_6_check_confirmation:376  - Step 6: [分支A] 存在确认商品名: ['H3CMER系列路由器']
+2026-12-03 14:44:37.499 | INFO     | node_item_name_confirm.py:step_7_write_history:416  - Step 7: 写入会话历史
+2026-12-03 14:44:37.502 | INFO     | node_item_name_confirm.py:step_7_write_history:430  - Step 7: 更新用户消息 (ID: 6b110fcf2a7a24338220a80b)
+2026-12-03 14:44:37.505 | INFO     | node_item_name_confirm.py:node_item_name_confirm:516  - Node: 处理结束, Final State Item Names: ['H3CMER系列路由器']
+2026-12-03 14:44:37.509 | INFO     | node_search_embedding.py:node_search_embedding:28   - ---search_milvus 开始处理---
+2026-12-03 14:44:37.513 | INFO     | node_web_search_mcp.py:node_web_search_mcp:77   - ---node_web_search_mcp 开始处理---
+2026-12-03 14:44:37.511 | INFO     | node_search_embedding_hyde.py:node_search_embedding_hyde:156  - ---HyDE (假设文档检索) 节点开始处理---
+2026-12-03 14:44:37.533 | INFO     | node_search_embedding_hyde.py:node_search_embedding_hyde:171  - HyDE检索入参: query='这份手册是否明确说明 H3C MER 系列路由器支持 Wi-Fi 7？请只根据手册回答。如果没有明确依据，请说明无法确认。', item_names=['H3CMER系列路由器']
+2026-12-03 14:44:37.528 | INFO     | node_search_embedding.py:node_search_embedding:35   - 核心入参提取: query='这份手册是否明确说明 H3C MER 系列路由器支持 Wi-Fi 7？请只根据手册回答。如果没有明确依据，请说明无法确认。', item_names=['H3CMER系列路由器']
+2026-12-03 14:44:37.532 | INFO     | node_web_search_mcp.py:node_web_search_mcp:94   - 启动异步 MCP 调用，Query: 这份手册是否明确说明 H3C MER 系列路由器支持 Wi-Fi 7？请只根据手册回答。如果没有明确依据，请说明无法确认。
+2026-12-03 14:44:37.538 | INFO     | node_search_embedding.py:node_search_embedding:38   - 开始为文本获取嵌入值: 这份手册是否明确说明 H3C MER 系列路由器支持 Wi-Fi 7？请只根据手册回答。如果没有明确...
+2026-12-03 14:44:37.538 | INFO     | node_search_embedding_hyde.py:node_search_embedding_hyde:176  - Step 1: 开始生成假设性文档 (HyDE Doc)...
+2026-12-03 14:44:37.541 | INFO     | embedding_utils.py  :generate_embeddings:63   - 开始为1条文本生成混合向量嵌入
+2026-12-03 14:44:37.544 | INFO     | node_search_embedding_hyde.py:step_1_create_hyde_doc:27   - Step 1: 开始生成假设性文档 (HyDE), Query: 这份手册是否明确说明 H3C MER 系列路由器支持 Wi-Fi 7？请只根据手册回答。如果没有明确依据，请说明无法确认。
+2026-12-03 14:44:37.546 | DEBUG    | embedding_utils.py  :get_bge_m3_ef  :16   - BGE-M3模型单例已存在，直接返回实例
+2026-12-03 14:44:37.548 | INFO     | lm_utils.py         :get_llm_client :44   - [LLM客户端] 开始初始化新实例：模型=qwen3.8-flash，JSON模式=False
+2026-12-03 14:44:37.552 | INFO     | lm_utils.py         :get_llm_client :71   - [LLM客户端] 实例初始化成功并缓存：模型=qwen3.8-flash，JSON模式=False
+2026-12-03 14:44:37.565 | DEBUG    | load_prompt.py      :load_prompt    :25   - 提示词渲染成功，替换变量：['rewritten_query']
+2026-12-03 14:44:37.568 | DEBUG    | node_search_embedding_hyde.py:step_1_create_hyde_doc:34   - Step 1: Prompt加载成功, 长度: 194
+2026-12-03 14:44:37.541 | INFO     | node_web_search_mcp.py:mcp_call       :44   - [MCP] 正在连接百炼 WebSearch 服务: https://dashscope.aliyuncs.com/api/v1/mcps/WebSearch/sse
+2026-12-03 14:44:37.844 | DEBUG    | embedding_utils.py  :generate_embeddings:69   - 模型编码完成，开始解析稀疏向量格式，共1条
+2026-12-03 14:44:37.845 | SUCCESS  | embedding_utils.py  :generate_embeddings:91   - 1条文本向量生成完成，格式已适配工业级使用
+2026-12-03 14:44:37.847 | DEBUG    | node_search_embedding.py:node_search_embedding:46   - 向量生成成功: dense_dim=1024, sparse_len=30
+2026-12-03 14:44:37.848 | INFO     | node_search_embedding.py:node_search_embedding:51   - 正在连接到 Milvus 并准备集合 'kb_chunks'...
+2026-12-03 14:44:37.850 | INFO     | node_search_embedding.py:node_search_embedding:66   - 创建搜索请求过滤表达式: item_name in ["H3CMER系列路由器"]
+2026-12-03 14:44:37.851 | INFO     | node_search_embedding.py:node_search_embedding:77   - 开始执行 Milvus 混合检索...
+2026-12-03 14:44:37.835 | ERROR    | node_web_search_mcp.py:mcp_call       :60   - [MCP] 调用过程中发生异常: unhandled errors in a TaskGroup (1 sub-exception)
+  + Exception Group Traceback (most recent call last):
+  |
+  |   File "D:\software\anaconda\envs\project1\Lib\threading.py", line 1032, in _bootstrap
+  |     self._bootstrap_inner()
+  |     │    └ <function Thread._bootstrap_inner at 0x000001C2A76B9580>
+  |     └ <Thread(ThreadPoolExecutor-1_3, started 63112)>
+  |   File "D:\software\anaconda\envs\project1\Lib\threading.py", line 1075, in _bootstrap_inner
+  |     self.run()
+  |     │    └ <function Thread.run at 0x000001C2A76B9260>
+  |     └ <Thread(ThreadPoolExecutor-1_3, started 63112)>
+  |   File "D:\software\anaconda\envs\project1\Lib\threading.py", line 1012, in run
+  |     self._target(*self._args, **self._kwargs)
+  |     │    │        │    │        │    └ {}
+  |     │    │        │    │        └ <Thread(ThreadPoolExecutor-1_3, started 63112)>
+  |     │    │        │    └ (<weakref at 0x000001C34A31A930; to 'ContextThreadPoolExecutor' at 0x000001C34199A3F0>, <_queue.SimpleQueue object at 0x00000...
+  |     │    │        └ <Thread(ThreadPoolExecutor-1_3, started 63112)>
+  |     │    └ <function _worker at 0x000001C2AC304860>
+  |     └ <Thread(ThreadPoolExecutor-1_3, started 63112)>
+  |   File "D:\software\anaconda\envs\project1\Lib\concurrent\futures\thread.py", line 93, in _worker
+  |     work_item.run()
+  |     │         └ <function _WorkItem.run at 0x000001C2AC3049A0>
+  |     └ <concurrent.futures.thread._WorkItem object at 0x000001C34199A6C0>
+  |   File "D:\software\anaconda\envs\project1\Lib\concurrent\futures\thread.py", line 59, in run
+  |     result = self.fn(*self.args, **self.kwargs)
+  |              │    │   │    │       │    └ {}
+  |              │    │   │    │       └ <concurrent.futures.thread._WorkItem object at 0x000001C34199A6C0>
+  |              │    │   │    └ ()
+  |              │    │   └ <concurrent.futures.thread._WorkItem object at 0x000001C34199A6C0>
+  |              │    └ functools.partial(<built-in method run of _contextvars.Context object at 0x000001C343856100>, <built-in method run of _contex...
+  |              └ <concurrent.futures.thread._WorkItem object at 0x000001C34199A6C0>
+  |   File "D:\software\anaconda\envs\project1\Lib\site-packages\langgraph\pregel\_retry.py", line 637, in run_with_retry
+  |     return task.proc.invoke(task.input, config)
+  |            │    │           │    │      └ {'configurable': {'__pregel_runtime': Runtime(context=None, store=None, stream_writer=<function Pregel.stream.<locals>.stream...
+  |            │    │           │    └ <member 'input' of 'PregelExecutableTask' objects>
+  |            │    │           └ PregelExecutableTask(name='node_web_search_mcp', input={'session_id': 'sess-or40o4hkv0fmx61ra4i', 'original_query': '这份手册是否明确...
+  |            │    └ <member 'proc' of 'PregelExecutableTask' objects>
+  |            └ PregelExecutableTask(name='node_web_search_mcp', input={'session_id': 'sess-or40o4hkv0fmx61ra4i', 'original_query': '这份手册是否明确...
+  |   File "D:\software\anaconda\envs\project1\Lib\site-packages\langgraph\_internal\_runnable.py", line 794, in invoke
+  |     input = context.run(step.invoke, input, config, **kwargs)
+  |             │       │   │    │       │      │         └ {}
+  |             │       │   │    │       │      └ {'configurable': {'__pregel_runtime': Runtime(context=None, store=None, stream_writer=<function Pregel.stream.<locals>.stream...
+  |             │       │   │    │       └ {'session_id': 'sess-or40o4hkv0fmx61ra4i', 'original_query': '这份手册是否明确说明 H3C MER 系列路由器支持 Wi-Fi 7？请只根据手册回答。如果没有明确依据，请说明无法确认', ...
+  |             │       │   │    └ <function RunnableCallable.invoke at 0x000001C2ACEFA7A0>
+  |             │       │   └ node_web_search_mcp(tags=None, recurse=True, explode_args=False, func_accepts={})
+  |             │       └ <method 'run' of '_contextvars.Context' objects>
+  |             └ <_contextvars.Context object at 0x000001C343855AC0>
+  |   File "D:\software\anaconda\envs\project1\Lib\site-packages\langgraph\_internal\_runnable.py", line 479, in invoke
+  |     ret = self.func(*args, **kwargs)
+  |           │    │     │       └ {}
+  |           │    │     └ ({'session_id': 'sess-or40o4hkv0fmx61ra4i', 'original_query': '这份手册是否明确说明 H3C MER 系列路由器支持 Wi-Fi 7？请只根据手册回答。如果没有明确依据，请说明无法确认',...
+  |           │    └ <function node_web_search_mcp at 0x000001C33FE77060>
+  |           └ node_web_search_mcp(tags=None, recurse=True, explode_args=False, func_accepts={})
+  |
+  |   File "D:\code\project1\app\query_process\agent\nodes\node_web_search_mcp.py", line 117, in node_web_search_mcp
+  |     result = asyncio.run(mcp_call(query))
+  |              │       │   │        └ '这份手册是否明确说明 H3C MER 系列路由器支持 Wi-Fi 7？请只根据手册回答。如果没有明确依据，请说明无法确认。'
+  |              │       │   └ <function mcp_call at 0x000001C33FE76DE0>
+  |              │       └ <function run at 0x000001C2A70C0680>
+  |              └ <module 'asyncio' from 'D:\\software\\anaconda\\envs\\project1\\Lib\\asyncio\\__init__.py'>
+  |
+  |   File "D:\software\anaconda\envs\project1\Lib\asyncio\runners.py", line 195, in run
+  |     return runner.run(main)
+  |            │      │   └ <coroutine object mcp_call at 0x000001C34A2E1140>
+  |            │      └ <function Runner.run at 0x000001C2A9199620>
+  |            └ <asyncio.runners.Runner object at 0x000001C34199A630>
+  |   File "D:\software\anaconda\envs\project1\Lib\asyncio\runners.py", line 118, in run
+  |     return self._loop.run_until_complete(task)
+  |            │    │     │                  └ <Task pending name='Task-10' coro=<mcp_call() running at D:\code\project1\app\query_process\agent\nodes\node_web_search_mcp.p...
+  |            │    │     └ <function BaseEventLoop.run_until_complete at 0x000001C2A9197240>
+  |            │    └ <ProactorEventLoop running=True closed=False debug=False>
+  |            └ <asyncio.runners.Runner object at 0x000001C34199A630>
+  |   File "D:\software\anaconda\envs\project1\Lib\asyncio\base_events.py", line 678, in run_until_complete
+  |     self.run_forever()
+  |     │    └ <function ProactorEventLoop.run_forever at 0x000001C2A92419E0>
+  |     └ <ProactorEventLoop running=True closed=False debug=False>
+  |   File "D:\software\anaconda\envs\project1\Lib\asyncio\windows_events.py", line 322, in run_forever
+  |     super().run_forever()
+  |   File "D:\software\anaconda\envs\project1\Lib\asyncio\base_events.py", line 645, in run_forever
+  |     self._run_once()
+  |     │    └ <function BaseEventLoop._run_once at 0x000001C2A9198FE0>
+  |     └ <ProactorEventLoop running=True closed=False debug=False>
+  |   File "D:\software\anaconda\envs\project1\Lib\asyncio\base_events.py", line 1999, in _run_once
+  |     handle._run()
+  |     │      └ <function Handle._run at 0x000001C2A90CB420>
+  |     └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001C34A80DED0>()>
+  |   File "D:\software\anaconda\envs\project1\Lib\asyncio\events.py", line 88, in _run
+  |     self._context.run(self._callback, *self._args)
+  |     │    │            │    │           │    └ <member '_args' of 'Handle' objects>
+  |     │    │            │    │           └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001C34A80DED0>()>
+  |     │    │            │    └ <member '_callback' of 'Handle' objects>
+  |     │    │            └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001C34A80DED0>()>
+  |     │    └ <member '_context' of 'Handle' objects>
+  |     └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001C34A80DED0>()>
+  |
+  | > File "D:\code\project1\app\query_process\agent\nodes\node_web_search_mcp.py", line 46, in mcp_call
+  |     await search_mcp.connect()
+  |           │          └ <function _MCPServerWithClientSession.connect at 0x000001C341832FC0>
+  |           └ <agents.mcp.server.MCPServerSse object at 0x000001C34A80C170>
+  |
+  |   File "D:\software\anaconda\envs\project1\Lib\site-packages\agents\mcp\server.py", line 267, in connect
+  |     transport = await self.exit_stack.enter_async_context(self.create_streams())
+  |                       │    │          │                   │    └ <function MCPServerSse.create_streams at 0x000001C341833740>
+  |                       │    │          │                   └ <agents.mcp.server.MCPServerSse object at 0x000001C34A80C170>
+  |                       │    │          └ <function AsyncExitStack.enter_async_context at 0x000001C2A7672980>
+  |                       │    └ <contextlib.AsyncExitStack object at 0x000001C34A80F620>
+  |                       └ <agents.mcp.server.MCPServerSse object at 0x000001C34A80C170>
+  |   File "D:\software\anaconda\envs\project1\Lib\contextlib.py", line 659, in enter_async_context
+  |     result = await _enter(cm)
+  |                    │      └ <contextlib._AsyncGeneratorContextManager object at 0x000001C34A80F4D0>
+  |                    └ <function _AsyncGeneratorContextManager.__aenter__ at 0x000001C2A7671440>
+  |   File "D:\software\anaconda\envs\project1\Lib\contextlib.py", line 210, in __aenter__
+  |     return await anext(self.gen)
+  |                        │    └ <async_generator object sse_client at 0x000001C34A2ECBC0>
+  |                        └ <contextlib._AsyncGeneratorContextManager object at 0x000001C34A80F4D0>
+  |   File "D:\software\anaconda\envs\project1\Lib\site-packages\mcp\client\sse.py", line 74, in sse_client
+  |     async with anyio.create_task_group() as tg:
+  |                │     │                      └ <anyio._backends._asyncio.TaskGroup object at 0x000001C34A7B5BE0>
+  |                │     └ <function create_task_group at 0x000001C2A99D20C0>
+  |                └ <module 'anyio' from 'C:\\Users\\86183\\AppData\\Roaming\\Python\\Python312\\site-packages\\anyio\\__init__.py'>
+  |   File "C:\Users\86183\AppData\Roaming\Python\Python312\site-packages\anyio\_backends\_asyncio.py", line 847, in __aexit__
+  |     raise BaseExceptionGroup(
+  |
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |
+    |   File "D:\software\anaconda\envs\project1\Lib\site-packages\mcp\client\sse.py", line 163, in sse_client
+    |     endpoint_url = await tg.start(sse_reader)
+    |                          │  │     └ <function sse_client.<locals>.sse_reader at 0x000001C34A839D00>
+    |                          │  └ <function TaskGroup.start at 0x000001C34198CD60>
+    |                          └ <anyio._backends._asyncio.TaskGroup object at 0x000001C34A7B5BE0>
+    |   File "C:\Users\86183\AppData\Roaming\Python\Python312\site-packages\anyio\_backends\_asyncio.py", line 1020, in start
+    |     await future
+    |           └ <Future finished exception=RuntimeError('Child exited without calling task_status.started()')>
+    |
+    | RuntimeError: Child exited without calling task_status.started()
+    +------------------------------------
+2026-12-03 14:44:37.881 | WARNING  | node_web_search_mcp.py:node_web_search_mcp:148  - MCP 返回结果为空或无效
+2026-12-03 14:44:37.882 | INFO     | node_web_search_mcp.py:node_web_search_mcp:150  - 结构化搜索结果数量: 0
+2026-12-03 14:44:37.882 | INFO     | node_web_search_mcp.py:node_web_search_mcp:160  - ---node_web_search_mcp 处理结束---
+2026-12-03 14:44:37.892 | INFO     | milvus_utils.py     :hybrid_search  :192  - Milvus混合搜索完成，集合[kb_chunks]共检索到5条结果
+2026-12-03 14:44:37.892 | INFO     | node_search_embedding.py:node_search_embedding:91   - 节点 search_embedding 处理成功，检索到 5 条相关片段
+2026-12-03 14:44:37.892 | DEBUG    | node_search_embedding.py:node_search_embedding:93   - Top1 检索结果示例: {'chunk_id': 470860748073758587, 'distance': 0.8001669049263, 'entity': {'content': '# H3C MER 系列路由器用户手册\n\n新华三技术有限公司http://www.h3c.com\n\nCopyright © 2019-2021 新华三技术有限公司及其许可者 版权所有，保留一切权利。\n\n未经本公司书面许可，任何单位和个人不得擅自摘抄、复制本书内容的部分或全部，并不得以任何形式传播。\n\n除新华三技术有限公司的商标外，本手册中出现的其它公司的商标、产品标识及商品名称，由各自权利人拥有。\n\n由于产品版本升级或其他原因，本手册内容有可能变更。H3C保留在没有任何通知或者提示的情况下对本手册的内容进行修改的权利。本手册仅作为使用指导，H3C尽全力在本手册中提供准确的信息，但是 H3C 并不确保手册内容完全没有错误，本手册中的所有陈述、信息和建议也不构成任何明示或暗示的担保。\n\n\n## 前 言\n\n《H3C MER系列路由器 用户手册》将会详细地指导您如何通过 Web设置页面或命令行对设备进行本地管理。\n\n前言部分包含如下内容：\n\n• 读者对象\n\n• 本书约定\n\n资料意见反馈\n\n\n## 读者对象\n\n本手册主要适用于如下工程师：\n\n网络规划人员\n\n• 现场技术支持与维护人员\n\n• 负责网络配置和维护的网络管理员\n', 'item_name': 'H3CMER系列路由器', 'chunk_id': 470860748073758587}}
+2026-12-03 14:44:40.447 | INFO     | node_search_embedding_hyde.py:step_1_create_hyde_doc:40   - Step 1: 假设文档生成完成, 长度: 303 字符
+2026-12-03 14:44:40.449 | DEBUG    | node_search_embedding_hyde.py:step_1_create_hyde_doc:41   - Step 1: 文档预览: 经核查，该手册未提供 H3C MER 系列路由器支持 Wi-Fi 7 的明确依据。H3C MER 系...
+2026-12-03 14:44:40.449 | INFO     | node_search_embedding_hyde.py:node_search_embedding_hyde:178  - Step 1: 假设文档生成成功 (长度: 303)
+2026-12-03 14:44:40.451 | DEBUG    | node_search_embedding_hyde.py:node_search_embedding_hyde:179  - 假设文档预览: 经核查，该手册未提供 H3C MER 系列路由器支持 Wi-Fi 7 的明确依据。H3C MER 系列定位为商用多业务企业级路由器，其官方技术规格主要聚焦于有线网络的高性能路由、安全策略及 SD-WA...
+2026-12-03 14:44:40.451 | INFO     | node_search_embedding_hyde.py:node_search_embedding_hyde:187  - Step 2: 基于假设文档执行 Milvus 混合检索...
+2026-12-03 14:44:40.452 | INFO     | node_search_embedding_hyde.py:step_2_search_embedding_hyde:80   - Step 2: 拼接 Query + HyDE Doc, 总长度: 365
+2026-12-03 14:44:40.454 | INFO     | node_search_embedding_hyde.py:step_2_search_embedding_hyde:83   - Step 2: 正在生成混合向量 (Embedding)...
+2026-12-03 14:44:40.454 | INFO     | embedding_utils.py  :generate_embeddings:63   - 开始为1条文本生成混合向量嵌入
+2026-12-03 14:44:40.455 | DEBUG    | embedding_utils.py  :get_bge_m3_ef  :16   - BGE-M3模型单例已存在，直接返回实例
+2026-12-03 14:44:41.476 | DEBUG    | embedding_utils.py  :generate_embeddings:69   - 模型编码完成，开始解析稀疏向量格式，共1条
+2026-12-03 14:44:41.478 | SUCCESS  | embedding_utils.py  :generate_embeddings:91   - 1条文本向量生成完成，格式已适配工业级使用
+2026-12-03 14:44:41.479 | INFO     | node_search_embedding_hyde.py:step_2_search_embedding_hyde:92   - Step 2: 准备在集合 'kb_chunks' 中执行混合检索
+2026-12-03 14:44:41.481 | INFO     | node_search_embedding_hyde.py:step_2_search_embedding_hyde:100  - Step 2: 应用过滤条件: item_name in ["H3CMER系列路由器"]
+2026-12-03 14:44:41.482 | INFO     | node_search_embedding_hyde.py:step_2_search_embedding_hyde:119  - Step 2: 执行 Hybrid Search, Weights=(0.8, 0.2), TopK=5
+2026-12-03 14:44:41.492 | INFO     | milvus_utils.py     :hybrid_search  :192  - Milvus混合搜索完成，集合[kb_chunks]共检索到5条结果
+2026-12-03 14:44:41.493 | INFO     | node_search_embedding_hyde.py:step_2_search_embedding_hyde:131  - Step 2: 检索完成, 找到 5 个匹配切片
+2026-12-03 14:44:41.496 | INFO     | node_search_embedding_hyde.py:node_search_embedding_hyde:196  - Step 2: 检索完成，召回 5 条相关切片
+2026-12-03 14:44:41.497 | DEBUG    | node_search_embedding_hyde.py:node_search_embedding_hyde:203  - Top1 结果: Score=0.8148711323738098, Content='# H3C MER 系列路由器用户手册
+
+新华三技术有限公司...'
+2026-12-03 14:44:41.499 | INFO     | node_search_embedding_hyde.py:node_search_embedding_hyde:215  - ---HyDE 节点处理结束---
+2026-12-03 14:44:41.503 | INFO     | node_rrf.py         :node_rrf       :152  - ---RRF (倒数排名融合) 开始处理---
+2026-12-03 14:44:41.514 | INFO     | node_rrf.py         :node_rrf       :162  - RRF 输入统计: Embedding源=5条, HyDE源=5条
+2026-12-03 14:44:41.517 | DEBUG    | node_rrf.py         :node_rrf       :166  - Embedding源 chunk_ids (前5个): [470860748073758587, 470860748073758591, 470860748073758601, 470860748073758595, 470860748073758713]
+2026-12-03 14:44:41.518 | DEBUG    | node_rrf.py         :node_rrf       :168  - HyDE源 chunk_ids (前5个): [470860748073758587, 470860748073758595, 470860748073758601, 470860748073758591, 470860748073758598]
+2026-12-03 14:44:41.522 | INFO     | node_rerank.py      :node_rerank    :251  - ---Rerank (重排序) 节点开始处理---
+2026-12-03 14:44:41.531 | INFO     | node_rerank.py      :step_1_merge_docs:46   - Step 1: 开始合并文档 - 本地RRF源: 6条, 联网Web源: 0条
+2026-12-03 14:44:41.533 | INFO     | node_rerank.py      :step_1_merge_docs:108  - Step 1: 文档合并完成，共输出 6 条标准化文档
+2026-12-03 14:44:41.535 | INFO     | node_rerank.py      :step_2_rerank_docs:125  - Step 2: 开始重排序 (Rerank), 待排序文档数: 6
+2026-12-03 14:44:41.537 | ERROR    | node_rerank.py      :step_2_rerank_docs:177  - Step 2: 重排序过程发生异常: Repo id must use alphanumeric chars, '-', '_' or '.'. The name cannot start or end with '-' or '.' and the maximum length is 96: 'D:\ai_models\modelscope_cache\models\rerank\BAAI\bge-reranker-large'.
+2026-12-03 14:44:41.747 | INFO     | node_rerank.py      :step_3_topk    :236  - Step 3: 截断完成，保留前 6 条文档 (TopK=6)
+2026-12-03 14:44:41.748 | DEBUG    | node_rerank.py      :step_3_topk    :240  - Step 3: Top3 文档预览: 470860748073758587(0.000), 470860748073758591(0.000), 470860748073758595(0.000)
+2026-12-03 14:44:41.750 | INFO     | node_rerank.py      :node_rerank    :261  - Rerank 节点处理结束, 最终输出 6 条文档
+2026-12-03 14:44:41.751 | INFO     | node_answer_output.py:node_answer_output:368  - ---node_answer_output (答案生成) 节点开始处理---
+2026-12-03 14:44:41.769 | DEBUG    | load_prompt.py      :load_prompt    :25   - 提示词渲染成功，替换变量：['context', 'history', 'item_names', 'question']
+2026-12-03 14:44:41.771 | INFO     | node_answer_output.py:step_2_construct_prompt:198  - Prompt 组装完成：资料 1553 tokens（6 条候选），历史 1842 tokens，总计约 3546 tokens
+2026-12-03 14:44:41.772 | INFO     | node_answer_output.py:step_3_generate_response:211  - ---Step 3: 开始生成回答 (LLM Generation)---
+2026-12-03 14:44:41.774 | DEBUG    | node_answer_output.py:step_3_generate_response:212  - 最终Prompt内容: 你是一个智能助手，请根据参考内容回答用户的问题。
+要求：
+1 尽量基于【参考内容】和【用户问题】 作答，不要编造不存在的事实。
+2 如果用户的问题需要通过图片来辅助说明（例如：外观、结构、接线、示意图等）,图片只能来自于本地切片文本中的图片，请在答案最后追加一个独立的图片区块，格式严格如下：
+【图片】
+<图片URL1>
+<图片URL2>
+（每行一个URL；如果没有合适图片则不要输出【图片】区块）
+
+【参考内容】
+[1] [local] [chunk_id=470860748073758587] [score=0.0000] [title=H3CMER系列路由器]
+# H3C MER 系列路由器用户手册
+
+新华三技术有限公司http://www.h3c.com
+
+Copyright © 2019-2021 新华三技术有限公司及其许可者 版权所有，保留一切权利。
+
+未经本公司书面许可，任何单位和个人不得擅自摘抄、复制本书内容的部分或全部，并不得以任何形式传播。
+
+除新华三技术有限公司的商标外，本手册中出现的其它公司的商标、产品标识及商品名称，由各自权利人拥有。
+
+由于产品版本升级或其他原因，本手册内容有可能变更。H3C保留在没有任何通知或者提示的情况下对本手册的内容进行修改的权利。本手册仅作为使用指导，H3C尽全力在本手册中提供准确的信息，但是 H3C 并不确保手册内容完全没有错误，本手册中的所有陈述、信息和建议也不构成任何明示或暗示的担保。
+
+
+## 前 言
+
+《H3C MER系列路由器 用户手册》将会详细地指导您如何通过 Web设置页面或命令行对设备进行本地管理。
+
+前言部分包含如下内容：
+
+• 读者对象
+
+• 本书约定
+
+资料意见反馈
+
+
+## 读者对象
+
+本手册主要适用于如下工程师：
+
+网络规划人员
+
+• 现场技术支持与维护人员
+
+• 负责网络配置和维护的网络管理员
+
+[2] [local] [chunk_id=470860748073758591] [score=0.0000] [title=H3CMER系列路由器]
+## 5. 示例约定
+
+由于设备型号不同、配置不同、版本升级等原因，可能造成本手册中的内容与用户使用的设备显示信息不一致。实际使用中请以设备显示的内容为准。
+
+本手册中出现的端口编号仅作示例，并不代表设备上实际具有此编号的端口，实际使用中请以设备上存在的端口编号为准。
+
+
+## 资料意见反馈
+
+如果您在使用过程中发现产品资料的任何问题，可以通过以下方式反馈：
+
+E-mail：info@h3c.com
+
+感谢您的反馈，让我们做得更好！
+
+[3] [local] [chunk_id=470860748073758595] [score=0.0000] [title=H3CMER系列路由器]
+## 产品介绍
+
+H3C MER 系列路由器包括如下型号：
+
+MER3220
+
+MER5200
+
+MER8300
+
+![H3C MER系列路由器产品介绍及系统信息简介](http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/d36d9735f3c777bcd34d3e2416ff8c372fc87e56695923c088fdac6442acae32.jpg)
+
+
+## 说明
+
+设备机箱外观和安装方法请参见对应款型的安装指导或者硬件描述。
+
+
+## 2 系统信息
+
+
+## 2.1 简介
+
+系统信息将展示设备的运行情况，基本功能的配置向导和技术支持信息。
+
+
+## 2.2 查看系统信息
+
+
+## 2.2.1 CPU使用率和内存使用率
+
+
+## 1. 配置需求
+
+显示设备CPU使用率和内存使用率相关信息，包括：
+
+• CPU的当前使用率、平均使用率。
+
+• 内存的当前使用率、平均使用率。
+
+
+## 2. 配置步骤
+
+(1) 单击导航树中[系统信息]菜单项，进入系统信息显示页面。
+
+(2) 单击页面上方的“CPU使用率”区段或“内存使用率”区段，可查看CPU或内存的当前使用率、平均使用率。
+
+图2-1 CPU使用率和内存使用率  
+![**图2-1 CPU使用率和内存使用率**](http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/82f7a52217672261c2e721ce4c5c87f8f689b6f5e15a5633dcc3a93b0da645b3.jpg)
+
+[4] [local] [chunk_id=470860748073758601] [score=0.0000] [title=H3CMER系列路由器]
+## 图2-5 功能向导
+
+![图2-5展示了H3C路由器Web管理界面的功能向导页，包含上网配置、行为、安全及维护等快捷入口。](http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/9f3c3a32fa8724ad48a2c9c681a1a3a9592fbcf6a34a1b628e67db2982e1a996.jpg)
+
+
+## 2.4 获取技术支持
+
+如果用户对产品存有疑问，可以通过本页签提供的联系方式联系我们。包括：
+
+• 热线电话
+
+• 客服邮箱
+
+• 知了社区
+
+• 微信公众号
+
+图2-6 技术支持
+
+
+## 系统信息
+
+技术支持
+
+新华三技术有限公司一直致力于为用户提供最优质的产品，如果您对产品存有疑问，请通过以下方式联系我们：
+
+• 热线电话： 400-810-0504
+
+客服邮箱：service@h3c.com
+
+知了社区：zhiliao.h3c.com
+
+微信公众号：
+
+![H3C微信公众号二维码](http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/45b6542d845a40cb93d6e4d21310c3b95d1cc9aa0127425ed01c16132040ca0c.jpg)
+
+[5] [local] [chunk_id=470860748073758713] [score=0.0000] [title=H3CMER系列路由器]
+## 1. 上传
+
+图11-25 上传文件  
+![H3C路由器系统升级文件上传界面](http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/a28b3a82a3fe7cd593cdf66ef80a556e91d9fb922cfe31d8287e7dec4dcbd9c4.jpg)
+
+[6] [local] [chunk_id=470860748073758598] [score=0.0000] [title=H3CMER系列路由器]
+## 2.2.5 系统信息
+
+
+## 1. 配置需求
+
+显示设备系统时间和产品型号等信息。
+
+
+## 2. 配置步骤
+
+(1) 单击导航树中[系统信息]菜单项，进入系统信息显示页面。
+
+(2) 在“系统时间”区段中，可查看系统时间和运行时间；在“产品型号”区段中，可参看产品型号、序列号、Boot ROM 版本、硬件版本和软件版本等信息。
+
+
+## 2.2.6 端口状态
+
+
+## 1. 配置需求
+
+显示WAN 口和LAN 口的使用状态。
+
+
+## 2. 配置步骤
+
+(1) 单击导航树中[系统信息]菜单项，进入系统信息显示页面。
+
+(2) 在“端口状态”区段中，点击端口图标，可进入WAN 或LAN 配置页面。
+
+图2-4 LAN 配置  
+![H3C路由器Web管理界面中的LAN配置页面，显示接口名称、VLAN ID及IP地址等信息。](http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/b4d4d159c55fee23c101f4a86baac0f14521893ae4319cff3d49204e2f6103e6.jpg)  
+当前显示第1页，共1页。当前页共1条数据，已选中0。每页显示： 10
+
+【历史对话】
+助手: 您是想问以下哪个产品：H3CMER系列路由器？请明确一下型号。
+用户: 这台路由器怎么登录？
+助手: 您是想问以下哪个产品：H3CMER系列路由器？请明确一下型号。
+用户: 是的
+助手: 根据参考内容，H3C MER系列路由器支持多种登录方式，具体取决于您选择的“可用服务”配置。以下是主要的登录方法：
+
+### 1. Web页面登录
+*   **前提条件**：管理员账户的“可用服务”中需勾选 **WEB**。
+*   **操作步骤**：
+    1.  在浏览器中输入路由器的管理IP地址。
+    2.  输入用户名和密码进行登录。
+    *   *注：如果是通过AC（无线控制器）统一下发密码给AP，终端连接AP后单独设置的登录密码优先级高于AC下发的密码 [2]。*
+
+### 2. Console口登录
+*   **前提条件**：管理员账户的“可用服务”中需勾选 **Console**。
+*   **操作步骤**：使用Console线连接设备Console口，通过串口终端软件（如SecureCRT、PuTTY等）进行本地登录 [1][6]。
+
+### 3. Telnet登录
+*   **前提条件**：管理员账户的“可用服务”中需勾选 **Telnet**。
+*   **操作步骤**：使用Telnet客户端工具访问设备IP，输入用户名和密码登录。该方式安全性较低 [1][6]。
+
+### 4. SSH登录
+*   **前提条件**：管理员账户的“可用服务”中需勾选 **SSH**。
+*   **操作步骤**：使用SSH客户端工具访问设备IP，输入用户名和密码登录。该方式比Telnet更安全 [1][6]。
+
+### 5. FTP登录
+*   **前提条件**：管理员账户的“可用服务”中需勾选 **FTP**。
+*   **操作步骤**：使用FTP客户端访问设备文件系统资源。注意：使用FTP服务的管理员不受“同时在线最大用户数”的限制 [1][6]。
+
+### 如何设置或修改登录权限？
+如果您无法登录或需要添加新的登录方式，请按照以下步骤配置管理账户：
+1.  进入 **[系统工具/管理账户]** 菜单项 [1][6]。
+2.  点击 **<添加>** 按钮创建新账户，或编辑现有账户 [1][6]。
+3.  在 **“可用服务”** 处，勾选您需要使用的登录方式（Console, Telnet, FTP, WEB, SSH） [1][6]。
+4.  设置好用户名、密码及角色（Administrator为最高权限，Operator仅查看权限），点击确定保存 [1][6]。
+
+【图片】
+http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/0ca3e975ff89df150c754ffb10002b9e054841710e79090badd04501f777d2d7.jpg
+http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/23c52b9429a148df1e24e2134ac339331e8eb84a2a4736df22f0690aadeffa7d.jpg
+http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/cc21fb920bda75993a2e2fbc2e1fb86e59f7c664f6c7382d9d0f3883e649e7eb.jpg
+用户: 这份手册是否明确说明 H3C MER 系列路由器支持 Wi-Fi 7？请只根据手册回答。如果没有明确依据，请说明无法确认。
+助手: 根据提供的参考内容，**无法确认** H3C MER 系列路由器的产品手册是否明确说明该系列支持 Wi-Fi 7。
+
+理由如下：
+1. **型号列举**：参考内容 [2] 中仅列出了 H3C MER 系列包含的具体型号为：**MER3220**、**MER5200** 和 **MER8300**。
+2. **功能描述缺失**：参考内容主要涉及系统信息查看（CPU/内存使用率）、快速设置（WAN/LAN配置）、MiniAP管理以及上网行为管理等通用功能介绍，并未提及具体的无线技术标准（如 Wi-Fi 6、Wi-Fi 6E 或 Wi-Fi 7）。
+3. **无相关声明**：在提供的手册片段中，没有任何文字明确说明这些型号支持 Wi-Fi 7 技术。
+
+因此，基于现有资料，不能得出该系列支持 Wi-Fi 7 的结论。
+用户: H3C MER 系列路由器的接口分别有什么用途？如果检索材料中有接口示意图，请一并展示。
+助手: 根据提供的参考内容，H3C MER系列路由器主要涉及以下两类接口的用途：
+
+### 1. LAN接口（内网接口）
+*   **用途**：用于连接内网设备。
+*   **功能配置**：
+    *   可以配置为 **GE接口**（千兆以太网接口），直接指定某个物理接口作为LAN口。
+    *   可以创建 **VLAN接口**，通过划分VLAN ID来隔离不同的内网业务或用户组 [3]。
+    *   支持配置IP地址、子网掩码、TCP MSS、MTU以及开启DHCP服务以动态分配IP给客户端 [3]。
+
+### 2. WAN接口（外网/广域网接口）
+*   **用途**：用于接入互联网或上级网络。
+*   **功能配置**：
+    *   支持多种上网方式：**PPPoE**（拨号）、**DHCP**（自动获取IP）、**固定地址**（静态IP） [7]。
+    *   支持配置NAT地址转换、链路探测、MAC地址克隆等高级功能 [7]。
+    *   在系统信息页面可查看WAN接口的状态、上行/下行流量及速度 [6]。
+
+### 其他提及的接口类型
+*   **Console口**：虽然参考内容未详细展开其具体参数配置步骤，但在登录方式中提到了使用Console线连接设备进行本地管理 [历史对话引用]。
+*   **SmartMC出接口**：在集群管理场景下，可指定一个三层以太网接口作为“出接口”，用于映射成员设备的Web管理页面访问路径 [5]。
+
+---
+
+**关于接口示意图：**
+提供的参考内容中包含了Web管理界面的截图（如LAN配置页面、WAN配置页面、系统信息页面），展示了软件层面的接口配置选项和状态显示，但**没有提供硬件物理接口面板的示意图**（即展示路由器背面或正面具体有哪些物理端口及其标识的图片）。因此，无法展示硬件接口示意图。
+
+【图片】
+http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/7ba4ff428e9938503c4238bf9c2b7ab0af5b453e196d561155753f38d721c688.jpg
+http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/b6f2c61198d8a93319d1665ce976dc13c699d887d20e476ff16826dd8094ab9f.jpg
+http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/c47ad7a1179d72ea2483e2650f6bfae97cd11393e9e4a62148108a1f27d81a99.jpg
+http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/9b579465bc3a68fdaa5c3efeca797e7b92bd56d567f41365f2e6b19a4c76438a.jpg
+用户: 请查询 H3C MER 系列路由器相关的官方安全公告，给出公告日期和官方链接；无法确认的内容请明确说明。
+助手: 根据提供的【参考内容】，**无法确认** H3C MER 系列路由器的官方安全公告日期及链接。
+
+理由如下：
+1. **内容缺失**：提供的参考片段主要包含产品型号介绍（MER3220, MER5200, MER8300）、系统信息查看、功能向导界面截图以及技术支持联系方式 [1][2][3]。
+2. **无安全公告章节**：在给出的文本中，没有专门列出“安全公告”、“漏洞披露”或“补丁发布”的章节，也未提及任何具体的CVE编号、公告日期或指向H3C官网安全页面的URL。
+3. **仅含通用支持渠道**：参考内容 [1] 中提到的技术支持方式包括热线电话、客服邮箱、知了社区和微信公众号，但未提供直接查询历史安全公告的具体网页链接。
+
+因此，基于现有资料，无法给出符合要求的官方安全公告日期和链接。建议您访问新华三集团官方网站（www.h3c.com）的安全中心或支持页面进行查询。
+
+
+【相关商品/实体】
+H3CMER系列路由器
+
+【用户问题】
+这份手册是否明确说明 H3C MER 系列路由器支持 Wi-Fi 7？请只根据手册回答。如果没有明确依据，请说明无法确认。
+
+请回答：
+2026-12-03 14:44:41.776 | DEBUG    | lm_utils.py         :get_llm_client :36   - [LLM客户端] 缓存命中，直接返回实例：模型=qwen3.8-flash，JSON模式=False
+2026-12-03 14:44:41.777 | INFO     | node_answer_output.py:step_3_generate_response:224  - 模式: 流式输出 (Streaming), Session: sess-or40o4hkv0fmx61ra4i
+2026-12-03 14:44:44.024 | INFO     | node_answer_output.py:step_3_generate_response:235  - 流式输出完成，总长度: 362
+2026-12-03 14:44:44.027 | INFO     | node_answer_output.py:_extract_images_from_docs:291  - 开始提取图片，待处理文档数: 6
+2026-12-03 14:44:44.028 | DEBUG    | node_answer_output.py:_extract_images_from_docs:317  - 文档[2] 正文发现 Markdown 图片: http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/d36d9735f3c777bcd34d3e2416ff8c372fc87e56695923c088fdac6442acae32.jpg
+2026-12-03 14:44:44.030 | DEBUG    | node_answer_output.py:_extract_images_from_docs:317  - 文档[2] 正文发现 Markdown 图片: http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/82f7a52217672261c2e721ce4c5c87f8f689b6f5e15a5633dcc3a93b0da645b3.jpg
+2026-12-03 14:44:44.030 | DEBUG    | node_answer_output.py:_extract_images_from_docs:317  - 文档[3] 正文发现 Markdown 图片: http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/9f3c3a32fa8724ad48a2c9c681a1a3a9592fbcf6a34a1b628e67db2982e1a996.jpg
+2026-12-03 14:44:44.033 | DEBUG    | node_answer_output.py:_extract_images_from_docs:317  - 文档[3] 正文发现 Markdown 图片: http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/45b6542d845a40cb93d6e4d21310c3b95d1cc9aa0127425ed01c16132040ca0c.jpg
+2026-12-03 14:44:44.036 | DEBUG    | node_answer_output.py:_extract_images_from_docs:317  - 文档[4] 正文发现 Markdown 图片: http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/a28b3a82a3fe7cd593cdf66ef80a556e91d9fb922cfe31d8287e7dec4dcbd9c4.jpg
+2026-12-03 14:44:44.039 | DEBUG    | node_answer_output.py:_extract_images_from_docs:317  - 文档[5] 正文发现 Markdown 图片: http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/b4d4d159c55fee23c101f4a86baac0f14521893ae4319cff3d49204e2f6103e6.jpg
+2026-12-03 14:44:44.040 | INFO     | node_answer_output.py:_extract_images_from_docs:321  - 图片提取完成，共找到 6 张唯一图片: ['http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/d36d9735f3c777bcd34d3e2416ff8c372fc87e56695923c088fdac6442acae32.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/82f7a52217672261c2e721ce4c5c87f8f689b6f5e15a5633dcc3a93b0da645b3.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/9f3c3a32fa8724ad48a2c9c681a1a3a9592fbcf6a34a1b628e67db2982e1a996.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/45b6542d845a40cb93d6e4d21310c3b95d1cc9aa0127425ed01c16132040ca0c.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/a28b3a82a3fe7cd593cdf66ef80a556e91d9fb922cfe31d8287e7dec4dcbd9c4.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/b4d4d159c55fee23c101f4a86baac0f14521893ae4319cff3d49204e2f6103e6.jpg']
+2026-12-03 14:44:44.043 | INFO     | node_answer_output.py:node_answer_output:387  - ---写入MongoDB历史记录---
+2026-12-03 14:44:44.046 | INFO     | node_answer_output.py:node_answer_output:393  - ---发送 final 事件---图片为：['http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/d36d9735f3c777bcd34d3e2416ff8c372fc87e56695923c088fdac6442acae32.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/82f7a52217672261c2e721ce4c5c87f8f689b6f5e15a5633dcc3a93b0da645b3.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/9f3c3a32fa8724ad48a2c9c681a1a3a9592fbcf6a34a1b628e67db2982e1a996.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/45b6542d845a40cb93d6e4d21310c3b95d1cc9aa0127425ed01c16132040ca0c.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/a28b3a82a3fe7cd593cdf66ef80a556e91d9fb922cfe31d8287e7dec4dcbd9c4.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/b4d4d159c55fee23c101f4a86baac0f14521893ae4319cff3d49204e2f6103e6.jpg']
+2026-12-03 14:44:44.048 | INFO     | node_answer_output.py:node_answer_output:405  - ---node_answer_output 节点处理结束---
+2026-12-03 21:03:01.059 | INFO     | node_item_name_confirm.py:node_item_name_confirm:447  - >>> node_item_name_confirm: 开始处理
+2026-12-03 21:03:01.397 | INFO     | node_item_name_confirm.py:node_item_name_confirm:462  - Node: 获取到 13 条历史消息，按预算保留 13 条，滚动摘要 0 字符
+2026-12-03 21:03:01.409 | DEBUG    | node_item_name_confirm.py:node_item_name_confirm:469  - Node: 用户消息已初始保存, ID: 6b116885cd5c04934a1e5cea
+2026-12-03 21:03:01.412 | INFO     | node_item_name_confirm.py:step_3_extract_info:152  - Step 3: 开始提取信息 (LLM)
+2026-12-03 21:03:01.415 | INFO     | lm_utils.py         :get_llm_client :44   - [LLM客户端] 开始初始化新实例：模型=qwen3.8-flash，JSON模式=True
+2026-12-03 21:03:01.421 | DEBUG    | lm_utils.py         :get_llm_client :54   - [LLM客户端] 已开启JSON输出模式，模型将返回标准JSON结构
+2026-12-03 21:03:03.012 | INFO     | lm_utils.py         :get_llm_client :71   - [LLM客户端] 实例初始化成功并缓存：模型=qwen3.8-flash，JSON模式=True
+2026-12-03 21:03:03.017 | INFO     | node_item_name_confirm.py:step_3_extract_info:160  - Step 3: 历史上下文构建完成，长度: 4440 字符 / 约 2063 tokens
+2026-12-03 21:03:03.026 | DEBUG    | load_prompt.py      :load_prompt    :25   - 提示词渲染成功，替换变量：['history_text', 'query']
+2026-12-03 21:03:03.030 | DEBUG    | node_item_name_confirm.py:step_3_extract_info:169  - Step 3: 提示词加载成功，Prompt长度: 5107
+2026-12-03 21:03:03.033 | INFO     | node_item_name_confirm.py:step_3_extract_info:180  - Step 3: 正在调用 LLM 进行提取...
+2026-12-03 21:03:04.810 | DEBUG    | node_item_name_confirm.py:step_3_extract_info:183  - Step 3: LLM 原始响应: {
+    "item_names": ["H3C MER系列路由器"],
+    "rewritten_query": "H3C MER系列路由器的接口分别有什么用途？如果检索材料中有接口示意图，请一并展示。",
+    "topic": "H3C MER系列路由器的接口用途及示意图",
+    "topic_changed": false
+}
+2026-12-03 21:03:04.817 | INFO     | node_item_name_confirm.py:step_3_extract_info:202  - Step 3: 提取结果解析成功 - 商品名: ['H3C MER系列路由器'], 重写问题: H3C MER系列路由器的接口分别有什么用途？如果检索材料中有接口示意图，请一并展示。, 主题: H3C MER系列路由器的接口用途及示意图, 话题切换: False
+2026-12-03 21:03:04.822 | INFO     | node_item_name_confirm.py:step_4_vectorize_and_query:218  - Step 4: 开始向量化检索，目标商品: ['H3C MER系列路由器']
+2026-12-03 21:03:04.917 | INFO     | milvus_utils.py     :get_milvus_client:27   - Milvus客户端连接成功
+2026-12-03 21:03:04.923 | INFO     | node_item_name_confirm.py:step_4_vectorize_and_query:232  - Step 4: 正在生成 Embedding (Dense + Sparse)...
+2026-12-03 21:03:04.928 | INFO     | embedding_utils.py  :generate_embeddings:63   - 开始为1条文本生成混合向量嵌入
+2026-12-03 21:03:04.931 | INFO     | embedding_utils.py  :get_bge_m3_ef  :26   - 开始初始化BGE-M3模型
+2026-12-03 21:03:12.499 | SUCCESS  | embedding_utils.py  :get_bge_m3_ef  :44   - BGE-M3模型初始化成功，已开启原生L2归一化
+2026-12-03 21:03:14.431 | DEBUG    | embedding_utils.py  :generate_embeddings:69   - 模型编码完成，开始解析稀疏向量格式，共1条
+2026-12-03 21:03:14.434 | SUCCESS  | embedding_utils.py  :generate_embeddings:91   - 1条文本向量生成完成，格式已适配工业级使用
+2026-12-03 21:03:14.437 | INFO     | node_item_name_confirm.py:step_4_vectorize_and_query:234  - Step 4: 向量生成完成，开始 Milvus 搜索 (Collection: kb_item_names)
+2026-12-03 21:03:14.464 | INFO     | milvus_utils.py     :hybrid_search  :192  - Milvus混合搜索完成，集合[kb_item_names]共检索到1条结果
+2026-12-03 21:03:14.468 | DEBUG    | node_item_name_confirm.py:step_4_vectorize_and_query:272  - Step 4: 'H3C MER系列路由器' 匹配项: H3CMER系列路由器 (Score: 0.8532)
+2026-12-03 21:03:14.469 | INFO     | node_item_name_confirm.py:step_4_vectorize_and_query:278  - Step 4: 商品 'H3C MER系列路由器' 检索完成，找到 1 个匹配项
+2026-12-03 21:03:14.474 | INFO     | node_item_name_confirm.py:step_5_align_item_names:294  - Step 5: 开始对齐商品名 (Score Analysis)
+2026-12-03 21:03:14.480 | INFO     | node_item_name_confirm.py:step_5_align_item_names:312  - Step 5: 'H3C MER系列路由器' Top匹配: H3CMER系列路由器(0.853)
+2026-12-03 21:03:14.481 | INFO     | node_item_name_confirm.py:step_5_align_item_names:322  - Step 5: 规则A命中 (Single High) -> 确认: H3CMER系列路由器
+2026-12-03 21:03:14.488 | INFO     | node_item_name_confirm.py:step_5_align_item_names:357  - Step 5: 对齐结果: {'confirmed_item_names': ['H3CMER系列路由器'], 'options': []}
+2026-12-03 21:03:14.493 | INFO     | node_item_name_confirm.py:step_6_check_confirmation:365  - Step 6: 检查确认状态并更新 State
+2026-12-03 21:03:14.497 | INFO     | node_item_name_confirm.py:step_6_check_confirmation:376  - Step 6: [分支A] 存在确认商品名: ['H3CMER系列路由器']
+2026-12-03 21:03:14.500 | INFO     | node_item_name_confirm.py:step_7_write_history:416  - Step 7: 写入会话历史
+2026-12-03 21:03:14.505 | INFO     | node_item_name_confirm.py:step_7_write_history:430  - Step 7: 更新用户消息 (ID: 6b116885cd5c04934a1e5cea)
+2026-12-03 21:03:14.513 | INFO     | node_item_name_confirm.py:node_item_name_confirm:516  - Node: 处理结束, Final State Item Names: ['H3CMER系列路由器']
+2026-12-03 21:03:14.528 | INFO     | node_search_embedding_hyde.py:node_search_embedding_hyde:156  - ---HyDE (假设文档检索) 节点开始处理---
+2026-12-03 21:03:14.536 | INFO     | node_search_embedding_hyde.py:node_search_embedding_hyde:171  - HyDE检索入参: query='H3C MER系列路由器的接口分别有什么用途？如果检索材料中有接口示意图，请一并展示。', item_names=['H3CMER系列路由器']
+2026-12-03 21:03:14.525 | INFO     | node_search_embedding.py:node_search_embedding:28   - ---search_milvus 开始处理---
+2026-12-03 21:03:14.540 | INFO     | node_search_embedding_hyde.py:node_search_embedding_hyde:176  - Step 1: 开始生成假设性文档 (HyDE Doc)...
+2026-12-03 21:03:14.531 | INFO     | node_web_search_mcp.py:node_web_search_mcp:77   - ---node_web_search_mcp 开始处理---
+2026-12-03 21:03:14.550 | INFO     | node_search_embedding_hyde.py:step_1_create_hyde_doc:27   - Step 1: 开始生成假设性文档 (HyDE), Query: H3C MER系列路由器的接口分别有什么用途？如果检索材料中有接口示意图，请一并展示。
+2026-12-03 21:03:14.546 | INFO     | node_search_embedding.py:node_search_embedding:35   - 核心入参提取: query='H3C MER系列路由器的接口分别有什么用途？如果检索材料中有接口示意图，请一并展示。', item_names=['H3CMER系列路由器']
+2026-12-03 21:03:14.553 | INFO     | node_web_search_mcp.py:node_web_search_mcp:94   - 启动异步 MCP 调用，Query: H3C MER系列路由器的接口分别有什么用途？如果检索材料中有接口示意图，请一并展示。
+2026-12-03 21:03:14.558 | INFO     | lm_utils.py         :get_llm_client :44   - [LLM客户端] 开始初始化新实例：模型=qwen3.8-flash，JSON模式=False
+2026-12-03 21:03:14.565 | INFO     | node_search_embedding.py:node_search_embedding:38   - 开始为“H3C MER系列路由器的接口分别有什么用途？如果检索材料中有接口示意图，请一并展示。”文本获取嵌入值...
+2026-12-03 21:03:14.569 | INFO     | lm_utils.py         :get_llm_client :71   - [LLM客户端] 实例初始化成功并缓存：模型=qwen3.8-flash，JSON模式=False
+2026-12-03 21:03:14.574 | INFO     | embedding_utils.py  :generate_embeddings:63   - 开始为1条文本生成混合向量嵌入
+2026-12-03 21:03:14.581 | DEBUG    | embedding_utils.py  :get_bge_m3_ef  :16   - BGE-M3模型单例已存在，直接返回实例
+2026-12-03 21:03:14.579 | DEBUG    | load_prompt.py      :load_prompt    :25   - 提示词渲染成功，替换变量：['rewritten_query']
+2026-12-03 21:03:14.589 | DEBUG    | node_search_embedding_hyde.py:step_1_create_hyde_doc:34   - Step 1: Prompt加载成功, 长度: 176
+2026-12-03 21:03:14.573 | INFO     | node_web_search_mcp.py:mcp_call       :44   - [MCP] 正在连接百炼 WebSearch 服务: https://dashscope.aliyuncs.com/api/v1/mcps/WebSearch/sse
+2026-12-03 21:03:14.929 | ERROR    | node_web_search_mcp.py:mcp_call       :60   - [MCP] 调用过程中发生异常: unhandled errors in a TaskGroup (1 sub-exception)
+  + Exception Group Traceback (most recent call last):
+  |
+  |   File "D:\software\anaconda\envs\project1\Lib\threading.py", line 1032, in _bootstrap
+  |     self._bootstrap_inner()
+  |     │    └ <function Thread._bootstrap_inner at 0x0000022AA8199580>
+  |     └ <Thread(ThreadPoolExecutor-1_3, started 8212)>
+  |   File "D:\software\anaconda\envs\project1\Lib\threading.py", line 1075, in _bootstrap_inner
+  |     self.run()
+  |     │    └ <function Thread.run at 0x0000022AA8199260>
+  |     └ <Thread(ThreadPoolExecutor-1_3, started 8212)>
+  |   File "D:\software\anaconda\envs\project1\Lib\threading.py", line 1012, in run
+  |     self._target(*self._args, **self._kwargs)
+  |     │    │        │    │        │    └ {}
+  |     │    │        │    │        └ <Thread(ThreadPoolExecutor-1_3, started 8212)>
+  |     │    │        │    └ (<weakref at 0x0000022B4A0AF2E0; to 'ContextThreadPoolExecutor' at 0x0000022B4205B4A0>, <_queue.SimpleQueue object at 0x00000...
+  |     │    │        └ <Thread(ThreadPoolExecutor-1_3, started 8212)>
+  |     │    └ <function _worker at 0x0000022AACE14860>
+  |     └ <Thread(ThreadPoolExecutor-1_3, started 8212)>
+  |   File "D:\software\anaconda\envs\project1\Lib\concurrent\futures\thread.py", line 93, in _worker
+  |     work_item.run()
+  |     │         └ <function _WorkItem.run at 0x0000022AACE149A0>
+  |     └ <concurrent.futures.thread._WorkItem object at 0x0000022B428D1A00>
+  |   File "D:\software\anaconda\envs\project1\Lib\concurrent\futures\thread.py", line 59, in run
+  |     result = self.fn(*self.args, **self.kwargs)
+  |              │    │   │    │       │    └ {}
+  |              │    │   │    │       └ <concurrent.futures.thread._WorkItem object at 0x0000022B428D1A00>
+  |              │    │   │    └ ()
+  |              │    │   └ <concurrent.futures.thread._WorkItem object at 0x0000022B428D1A00>
+  |              │    └ functools.partial(<built-in method run of _contextvars.Context object at 0x0000022B441997C0>, <built-in method run of _contex...
+  |              └ <concurrent.futures.thread._WorkItem object at 0x0000022B428D1A00>
+  |   File "D:\software\anaconda\envs\project1\Lib\site-packages\langgraph\pregel\_retry.py", line 637, in run_with_retry
+  |     return task.proc.invoke(task.input, config)
+  |            │    │           │    │      └ {'configurable': {'__pregel_runtime': Runtime(context=None, store=None, stream_writer=<function Pregel.stream.<locals>.stream...
+  |            │    │           │    └ <member 'input' of 'PregelExecutableTask' objects>
+  |            │    │           └ PregelExecutableTask(name='node_web_search_mcp', input={'session_id': 'sess-or40o4hkv0fmx61ra4i', 'original_query': 'H3C MER ...
+  |            │    └ <member 'proc' of 'PregelExecutableTask' objects>
+  |            └ PregelExecutableTask(name='node_web_search_mcp', input={'session_id': 'sess-or40o4hkv0fmx61ra4i', 'original_query': 'H3C MER ...
+  |   File "D:\software\anaconda\envs\project1\Lib\site-packages\langgraph\_internal\_runnable.py", line 794, in invoke
+  |     input = context.run(step.invoke, input, config, **kwargs)
+  |             │       │   │    │       │      │         └ {}
+  |             │       │   │    │       │      └ {'configurable': {'__pregel_runtime': Runtime(context=None, store=None, stream_writer=<function Pregel.stream.<locals>.stream...
+  |             │       │   │    │       └ {'session_id': 'sess-or40o4hkv0fmx61ra4i', 'original_query': 'H3C MER 系列路由器的接口分别有什么用途？如果检索材料中有接口示意图，请一并展示。', 'item_names': ['...
+  |             │       │   │    └ <function RunnableCallable.invoke at 0x0000022AADA0A7A0>
+  |             │       │   └ node_web_search_mcp(tags=None, recurse=True, explode_args=False, func_accepts={})
+  |             │       └ <method 'run' of '_contextvars.Context' objects>
+  |             └ <_contextvars.Context object at 0x0000022B44193C80>
+  |   File "D:\software\anaconda\envs\project1\Lib\site-packages\langgraph\_internal\_runnable.py", line 479, in invoke
+  |     ret = self.func(*args, **kwargs)
+  |           │    │     │       └ {}
+  |           │    │     └ ({'session_id': 'sess-or40o4hkv0fmx61ra4i', 'original_query': 'H3C MER 系列路由器的接口分别有什么用途？如果检索材料中有接口示意图，请一并展示。', 'item_names': [...
+  |           │    └ <function node_web_search_mcp at 0x0000022B4067B1A0>
+  |           └ node_web_search_mcp(tags=None, recurse=True, explode_args=False, func_accepts={})
+  |
+  |   File "D:\code\project1\app\query_process\agent\nodes\node_web_search_mcp.py", line 117, in node_web_search_mcp
+  |     result = asyncio.run(mcp_call(query))
+  |              │       │   │        └ 'H3C MER系列路由器的接口分别有什么用途？如果检索材料中有接口示意图，请一并展示。'
+  |              │       │   └ <function mcp_call at 0x0000022B4067AF20>
+  |              │       └ <function run at 0x0000022AA7AF0680>
+  |              └ <module 'asyncio' from 'D:\\software\\anaconda\\envs\\project1\\Lib\\asyncio\\__init__.py'>
+  |
+  |   File "D:\software\anaconda\envs\project1\Lib\asyncio\runners.py", line 195, in run
+  |     return runner.run(main)
+  |            │      │   └ <coroutine object mcp_call at 0x0000022B4A0E8140>
+  |            │      └ <function Runner.run at 0x0000022AA9C29620>
+  |            └ <asyncio.runners.Runner object at 0x0000022B42FE4920>
+  |   File "D:\software\anaconda\envs\project1\Lib\asyncio\runners.py", line 118, in run
+  |     return self._loop.run_until_complete(task)
+  |            │    │     │                  └ <Task pending name='Task-109' coro=<mcp_call() running at D:\code\project1\app\query_process\agent\nodes\node_web_search_mcp....
+  |            │    │     └ <function BaseEventLoop.run_until_complete at 0x0000022AA9C27240>
+  |            │    └ <ProactorEventLoop running=True closed=False debug=False>
+  |            └ <asyncio.runners.Runner object at 0x0000022B42FE4920>
+  |   File "D:\software\anaconda\envs\project1\Lib\asyncio\base_events.py", line 678, in run_until_complete
+  |     self.run_forever()
+  |     │    └ <function ProactorEventLoop.run_forever at 0x0000022AAA0D19E0>
+  |     └ <ProactorEventLoop running=True closed=False debug=False>
+  |   File "D:\software\anaconda\envs\project1\Lib\asyncio\windows_events.py", line 322, in run_forever
+  |     super().run_forever()
+  |   File "D:\software\anaconda\envs\project1\Lib\asyncio\base_events.py", line 645, in run_forever
+  |     self._run_once()
+  |     │    └ <function BaseEventLoop._run_once at 0x0000022AA9C28FE0>
+  |     └ <ProactorEventLoop running=True closed=False debug=False>
+  |   File "D:\software\anaconda\envs\project1\Lib\asyncio\base_events.py", line 1999, in _run_once
+  |     handle._run()
+  |     │      └ <function Handle._run at 0x0000022AA9B5B420>
+  |     └ <Handle <_asyncio.TaskStepMethWrapper object at 0x0000022B4A0C3970>()>
+  |   File "D:\software\anaconda\envs\project1\Lib\asyncio\events.py", line 88, in _run
+  |     self._context.run(self._callback, *self._args)
+  |     │    │            │    │           │    └ <member '_args' of 'Handle' objects>
+  |     │    │            │    │           └ <Handle <_asyncio.TaskStepMethWrapper object at 0x0000022B4A0C3970>()>
+  |     │    │            │    └ <member '_callback' of 'Handle' objects>
+  |     │    │            └ <Handle <_asyncio.TaskStepMethWrapper object at 0x0000022B4A0C3970>()>
+  |     │    └ <member '_context' of 'Handle' objects>
+  |     └ <Handle <_asyncio.TaskStepMethWrapper object at 0x0000022B4A0C3970>()>
+  |
+  | > File "D:\code\project1\app\query_process\agent\nodes\node_web_search_mcp.py", line 46, in mcp_call
+  |     await search_mcp.connect()
+  |           │          └ <function _MCPServerWithClientSession.connect at 0x0000022B420409A0>
+  |           └ <agents.mcp.server.MCPServerSse object at 0x0000022AAE55F830>
+  |
+  |   File "D:\software\anaconda\envs\project1\Lib\site-packages\agents\mcp\server.py", line 267, in connect
+  |     transport = await self.exit_stack.enter_async_context(self.create_streams())
+  |                       │    │          │                   │    └ <function MCPServerSse.create_streams at 0x0000022B42042D40>
+  |                       │    │          │                   └ <agents.mcp.server.MCPServerSse object at 0x0000022AAE55F830>
+  |                       │    │          └ <function AsyncExitStack.enter_async_context at 0x0000022AA8152980>
+  |                       │    └ <contextlib.AsyncExitStack object at 0x0000022B42FE4F80>
+  |                       └ <agents.mcp.server.MCPServerSse object at 0x0000022AAE55F830>
+  |   File "D:\software\anaconda\envs\project1\Lib\contextlib.py", line 659, in enter_async_context
+  |     result = await _enter(cm)
+  |                    │      └ <contextlib._AsyncGeneratorContextManager object at 0x0000022B42FE65D0>
+  |                    └ <function _AsyncGeneratorContextManager.__aenter__ at 0x0000022AA8151440>
+  |   File "D:\software\anaconda\envs\project1\Lib\contextlib.py", line 210, in __aenter__
+  |     return await anext(self.gen)
+  |                        │    └ <async_generator object sse_client at 0x0000022B4A064D30>
+  |                        └ <contextlib._AsyncGeneratorContextManager object at 0x0000022B42FE65D0>
+  |   File "D:\software\anaconda\envs\project1\Lib\site-packages\mcp\client\sse.py", line 74, in sse_client
+  |     async with anyio.create_task_group() as tg:
+  |                │     │                      └ <anyio._backends._asyncio.TaskGroup object at 0x0000022B4A0C2870>
+  |                │     └ <function create_task_group at 0x0000022AAA4C20C0>
+  |                └ <module 'anyio' from 'C:\\Users\\86183\\AppData\\Roaming\\Python\\Python312\\site-packages\\anyio\\__init__.py'>
+  |   File "C:\Users\86183\AppData\Roaming\Python\Python312\site-packages\anyio\_backends\_asyncio.py", line 847, in __aexit__
+  |     raise BaseExceptionGroup(
+  |
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |
+    |   File "D:\software\anaconda\envs\project1\Lib\site-packages\mcp\client\sse.py", line 163, in sse_client
+    |     endpoint_url = await tg.start(sse_reader)
+    |                          │  │     └ <function sse_client.<locals>.sse_reader at 0x0000022B4A0B5B20>
+    |                          │  └ <function TaskGroup.start at 0x0000022B421AD440>
+    |                          └ <anyio._backends._asyncio.TaskGroup object at 0x0000022B4A0C2870>
+    |   File "C:\Users\86183\AppData\Roaming\Python\Python312\site-packages\anyio\_backends\_asyncio.py", line 1020, in start
+    |     await future
+    |           └ <Future finished exception=RuntimeError('Child exited without calling task_status.started()')>
+    |
+    | RuntimeError: Child exited without calling task_status.started()
+    +------------------------------------
+2026-12-03 21:03:14.967 | WARNING  | node_web_search_mcp.py:node_web_search_mcp:148  - MCP 返回结果为空或无效
+2026-12-03 21:03:14.970 | INFO     | node_web_search_mcp.py:node_web_search_mcp:150  - 结构化搜索结果数量: 0
+2026-12-03 21:03:14.978 | INFO     | node_web_search_mcp.py:node_web_search_mcp:160  - ---node_web_search_mcp 处理结束---
+2026-12-03 21:03:16.146 | DEBUG    | embedding_utils.py  :generate_embeddings:69   - 模型编码完成，开始解析稀疏向量格式，共1条
+2026-12-03 21:03:16.148 | SUCCESS  | embedding_utils.py  :generate_embeddings:91   - 1条文本向量生成完成，格式已适配工业级使用
+2026-12-03 21:03:16.151 | DEBUG    | node_search_embedding.py:node_search_embedding:46   - 向量生成成功: dense_dim=1024, sparse_len=26
+2026-12-03 21:03:16.156 | INFO     | node_search_embedding.py:node_search_embedding:51   - 正在连接到 Milvus 并准备集合 'kb_chunks'...
+2026-12-03 21:03:16.159 | INFO     | node_search_embedding.py:node_search_embedding:66   - 创建搜索请求过滤表达式: item_name in ["H3CMER系列路由器"]
+2026-12-03 21:03:16.162 | INFO     | node_search_embedding.py:node_search_embedding:77   - 开始执行 Milvus 混合检索...
+2026-12-03 21:03:16.196 | INFO     | milvus_utils.py     :hybrid_search  :192  - Milvus混合搜索完成，集合[kb_chunks]共检索到5条结果
+2026-12-03 21:03:16.199 | INFO     | node_search_embedding.py:node_search_embedding:91   - 节点 search_embedding 处理成功，检索到 5 条相关片段
+2026-12-03 21:03:16.202 | DEBUG    | node_search_embedding.py:node_search_embedding:93   - Top1 检索结果示例: {'chunk_id': 470860748073758595, 'distance': 0.8001782298088074, 'entity': {'content': '## 产品介绍\n\nH3C MER 系列路由器包括如下型号：\n\nMER3220\n\nMER5200\n\nMER8300\n\n![H3C MER系列路由器产品介绍及系统信息简介](http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/d36d9735f3c777bcd34d3e2416ff8c372fc87e56695923c088fdac6442acae32.jpg)\n\n\n## 说明\n\n设备机箱外观和安装方法请参见对应款型的安装指导或者硬件描述。\n\n\n## 2 系统信息\n\n\n## 2.1 简介\n\n系统信息将展示设备的运行情况，基本功能的配置向导和技术支持信息。\n\n\n## 2.2 查看系统信息\n\n\n## 2.2.1 CPU使用率和内存使用率\n\n\n## 1. 配置需求\n\n显示设备CPU使用率和内存使用率相关信息，包括：\n\n• CPU的当前使用率、平均使用率。\n\n• 内存的当前使用率、平均使用率。\n\n\n## 2. 配置步骤\n\n(1) 单击导航树中[系统信息]菜单项，进入系统信息显示页面。\n\n(2) 单击页面上方的“CPU使用率”区段或“内存使用率”区段，可查看CPU或内存的当前使用率、平均使用率。\n\n图2-1 CPU使用率和内存使用率  \n![**图2-1 CPU使用率和内存使用率**](http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/82f7a52217672261c2e721ce4c5c87f8f689b6f5e15a5633dcc3a93b0da645b3.jpg)\n', 'item_name': 'H3CMER系列路由器', 'chunk_id': 470860748073758595}}
+2026-12-03 21:03:17.059 | INFO     | node_search_embedding_hyde.py:step_1_create_hyde_doc:40   - Step 1: 假设文档生成完成, 长度: 273 字符
+2026-12-03 21:03:17.063 | DEBUG    | node_search_embedding_hyde.py:step_1_create_hyde_doc:41   - Step 1: 文档预览: H3C MER系列路由器接口主要划分为WAN、LAN及Console口。WAN口（广域网接口）用于连...
+2026-12-03 21:03:17.068 | INFO     | node_search_embedding_hyde.py:node_search_embedding_hyde:178  - Step 1: 假设文档生成成功 (长度: 273)
+2026-12-03 21:03:17.071 | DEBUG    | node_search_embedding_hyde.py:node_search_embedding_hyde:179  - 假设文档预览: H3C MER系列路由器接口主要划分为WAN、LAN及Console口。WAN口（广域网接口）用于连接运营商网络，实现互联网接入或专线互联；LAN口（局域网接口）用于连接内部交换机、AP或终端设备，构...
+2026-12-03 21:03:17.077 | INFO     | node_search_embedding_hyde.py:node_search_embedding_hyde:187  - Step 2: 基于假设文档执行 Milvus 混合检索...
+2026-12-03 21:03:17.082 | INFO     | node_search_embedding_hyde.py:step_2_search_embedding_hyde:80   - Step 2: 拼接 Query + HyDE Doc, 总长度: 317
+2026-12-03 21:03:17.130 | INFO     | node_search_embedding_hyde.py:step_2_search_embedding_hyde:83   - Step 2: 正在生成混合向量 (Embedding)...
+2026-12-03 21:03:17.142 | INFO     | embedding_utils.py  :generate_embeddings:63   - 开始为1条文本生成混合向量嵌入
+2026-12-03 21:03:17.148 | DEBUG    | embedding_utils.py  :get_bge_m3_ef  :16   - BGE-M3模型单例已存在，直接返回实例
+2026-12-03 21:03:22.489 | DEBUG    | embedding_utils.py  :generate_embeddings:69   - 模型编码完成，开始解析稀疏向量格式，共1条
+2026-12-03 21:03:22.490 | SUCCESS  | embedding_utils.py  :generate_embeddings:91   - 1条文本向量生成完成，格式已适配工业级使用
+2026-12-03 21:03:22.494 | INFO     | node_search_embedding_hyde.py:step_2_search_embedding_hyde:92   - Step 2: 准备在集合 'kb_chunks' 中执行混合检索
+2026-12-03 21:03:22.496 | INFO     | node_search_embedding_hyde.py:step_2_search_embedding_hyde:100  - Step 2: 应用过滤条件: item_name in ["H3CMER系列路由器"]
+2026-12-03 21:03:22.498 | INFO     | node_search_embedding_hyde.py:step_2_search_embedding_hyde:119  - Step 2: 执行 Hybrid Search, Weights=(0.8, 0.2), TopK=5
+2026-12-03 21:03:22.512 | INFO     | milvus_utils.py     :hybrid_search  :192  - Milvus混合搜索完成，集合[kb_chunks]共检索到5条结果
+2026-12-03 21:03:22.513 | INFO     | node_search_embedding_hyde.py:step_2_search_embedding_hyde:131  - Step 2: 检索完成, 找到 5 个匹配切片
+2026-12-03 21:03:22.516 | INFO     | node_search_embedding_hyde.py:node_search_embedding_hyde:196  - Step 2: 检索完成，召回 5 条相关切片
+2026-12-03 21:03:22.516 | DEBUG    | node_search_embedding_hyde.py:node_search_embedding_hyde:203  - Top1 结果: Score=0.8194997906684875, Content='## 产品介绍
+
+H3C MER 系列路由器包括如下型号：
+...'
+2026-12-03 21:03:22.517 | INFO     | node_search_embedding_hyde.py:node_search_embedding_hyde:215  - ---HyDE 节点处理结束---
+2026-12-03 21:03:22.519 | INFO     | node_rrf.py         :node_rrf       :152  - ---RRF (倒数排名融合) 开始处理---
+2026-12-03 21:03:22.522 | INFO     | node_rrf.py         :node_rrf       :162  - RRF 输入统计: Embedding源=5条, HyDE源=5条
+2026-12-03 21:03:22.524 | DEBUG    | node_rrf.py         :node_rrf       :166  - Embedding源 chunk_ids (前5个): [470860748073758595, 470860748073758587, 470860748073758740, 470860748073758597, 470860748073758601]
+2026-12-03 21:03:22.525 | DEBUG    | node_rrf.py         :node_rrf       :168  - HyDE源 chunk_ids (前5个): [470860748073758595, 470860748073758621, 470860748073758618, 470860748073758587, 470860748073758617]
+2026-12-03 21:03:22.527 | INFO     | node_rerank.py      :node_rerank    :251  - ---Rerank (重排序) 节点开始处理---
+2026-12-03 21:03:22.530 | INFO     | node_rerank.py      :step_1_merge_docs:46   - Step 1: 开始合并文档 - 本地RRF源: 8条, 联网Web源: 0条
+2026-12-03 21:03:22.532 | INFO     | node_rerank.py      :step_1_merge_docs:108  - Step 1: 文档合并完成，共输出 8 条标准化文档
+2026-12-03 21:03:22.535 | INFO     | node_rerank.py      :step_2_rerank_docs:125  - Step 2: 开始重排序 (Rerank), 待排序文档数: 8
+2026-12-03 21:03:22.536 | ERROR    | node_rerank.py      :step_2_rerank_docs:177  - Step 2: 重排序过程发生异常: Repo id must use alphanumeric chars, '-', '_' or '.'. The name cannot start or end with '-' or '.' and the maximum length is 96: 'D:\ai_models\modelscope_cache\models\rerank\BAAI\bge-reranker-large'.
+2026-12-03 21:03:23.140 | INFO     | node_rerank.py      :step_3_topk    :236  - Step 3: 截断完成，保留前 8 条文档 (TopK=8)
+2026-12-03 21:03:23.150 | DEBUG    | node_rerank.py      :step_3_topk    :240  - Step 3: Top3 文档预览: 470860748073758595(0.000), 470860748073758587(0.000), 470860748073758621(0.000)
+2026-12-03 21:03:23.155 | INFO     | node_rerank.py      :node_rerank    :261  - Rerank 节点处理结束, 最终输出 8 条文档
+2026-12-03 21:03:23.170 | INFO     | node_answer_output.py:node_answer_output:368  - ---node_answer_output (答案生成) 节点开始处理---
+2026-12-03 21:03:23.196 | DEBUG    | load_prompt.py      :load_prompt    :25   - 提示词渲染成功，替换变量：['context', 'history', 'item_names', 'question']
+2026-12-03 21:03:23.208 | INFO     | node_answer_output.py:step_2_construct_prompt:198  - Prompt 组装完成：资料 3420 tokens（8 条候选），历史 2061 tokens，总计约 5616 tokens
+2026-12-03 21:03:23.213 | INFO     | node_answer_output.py:step_3_generate_response:211  - ---Step 3: 开始生成回答 (LLM Generation)---
+2026-12-03 21:03:23.216 | DEBUG    | node_answer_output.py:step_3_generate_response:212  - 最终Prompt内容: 你是一个智能助手，请根据参考内容回答用户的问题。
+要求：
+1 尽量基于【参考内容】和【用户问题】 作答，不要编造不存在的事实。
+2 如果用户的问题需要通过图片来辅助说明（例如：外观、结构、接线、示意图等）,图片只能来自于本地切片文本中的图片，请在答案最后追加一个独立的图片区块，格式严格如下：
+【图片】
+<图片URL1>
+<图片URL2>
+（每行一个URL；如果没有合适图片则不要输出【图片】区块）
+
+【参考内容】
+[1] [local] [chunk_id=470860748073758595] [score=0.0000] [title=H3CMER系列路由器]
+## 产品介绍
+
+H3C MER 系列路由器包括如下型号：
+
+MER3220
+
+MER5200
+
+MER8300
+
+![H3C MER系列路由器产品介绍及系统信息简介](http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/d36d9735f3c777bcd34d3e2416ff8c372fc87e56695923c088fdac6442acae32.jpg)
+
+
+## 说明
+
+设备机箱外观和安装方法请参见对应款型的安装指导或者硬件描述。
+
+
+## 2 系统信息
+
+
+## 2.1 简介
+
+系统信息将展示设备的运行情况，基本功能的配置向导和技术支持信息。
+
+
+## 2.2 查看系统信息
+
+
+## 2.2.1 CPU使用率和内存使用率
+
+
+## 1. 配置需求
+
+显示设备CPU使用率和内存使用率相关信息，包括：
+
+• CPU的当前使用率、平均使用率。
+
+• 内存的当前使用率、平均使用率。
+
+
+## 2. 配置步骤
+
+(1) 单击导航树中[系统信息]菜单项，进入系统信息显示页面。
+
+(2) 单击页面上方的“CPU使用率”区段或“内存使用率”区段，可查看CPU或内存的当前使用率、平均使用率。
+
+图2-1 CPU使用率和内存使用率  
+![**图2-1 CPU使用率和内存使用率**](http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/82f7a52217672261c2e721ce4c5c87f8f689b6f5e15a5633dcc3a93b0da645b3.jpg)
+
+[2] [local] [chunk_id=470860748073758587] [score=0.0000] [title=H3CMER系列路由器]
+# H3C MER 系列路由器用户手册
+
+新华三技术有限公司http://www.h3c.com
+
+Copyright © 2019-2021 新华三技术有限公司及其许可者 版权所有，保留一切权利。
+
+未经本公司书面许可，任何单位和个人不得擅自摘抄、复制本书内容的部分或全部，并不得以任何形式传播。
+
+除新华三技术有限公司的商标外，本手册中出现的其它公司的商标、产品标识及商品名称，由各自权利人拥有。
+
+由于产品版本升级或其他原因，本手册内容有可能变更。H3C保留在没有任何通知或者提示的情况下对本手册的内容进行修改的权利。本手册仅作为使用指导，H3C尽全力在本手册中提供准确的信息，但是 H3C 并不确保手册内容完全没有错误，本手册中的所有陈述、信息和建议也不构成任何明示或暗示的担保。
+
+
+## 前 言
+
+《H3C MER系列路由器 用户手册》将会详细地指导您如何通过 Web设置页面或命令行对设备进行本地管理。
+
+前言部分包含如下内容：
+
+• 读者对象
+
+• 本书约定
+
+资料意见反馈
+
+
+## 读者对象
+
+本手册主要适用于如下工程师：
+
+网络规划人员
+
+• 现场技术支持与维护人员
+
+• 负责网络配置和维护的网络管理员
+
+[3] [local] [chunk_id=470860748073758621] [score=0.0000] [title=H3CMER系列路由器]
+## 5.2.2 配置LAN接口基本参数
+
+
+## 1. 配置需求
+
+为设备连接内网的GE 接口配置IP地址，或创建VLAN 与VLAN 接口。
+
+
+## 2. 配置步骤
+
+(1) 单击导航树中[网络设置/LAN 配置]菜单项，进入LAN 配置页面。
+
+(2) 单击“LAN 配置”页签，进入LAN 接口配置页面。
+
+图5-6 LAN 配置  
+![H3C路由器LAN配置页面截图，展示了Vlan-interface1的接口名称、VLAN ID、IP地址及子网掩码等参数。](http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/7ba4ff428e9938503c4238bf9c2b7ab0af5b453e196d561155753f38d721c688.jpg)  
+当前显示第1页，共1页。当前页共1条数据，已选中0。每页显示： 10
+
+(3) 点击<添加>按钮，进入添加LAN 接口页面。
+
+(4) 在“LAN 接口类型”配置项处，选择配置的接口类型：
+
+ 如果选择“VLAN 接口”，则表示创建VLAN 与VLAN 接口，还需要输入VLAN ID。
+
+ 如果选择“GE 接口”，则表示配置指定的GE 接口，还需要选择GE 接口。
+
+(5) 在“接口IP地址”配置项处，输入接口的IP 地址。
+
+(6) 在“子网掩码”配置项处，输入 IP 地址的掩码或掩码长度，例如 255.255.255.0 或 24。
+
+(7) 在“TCP MSS”配置项处，设置接口的TCP报文最大分段长度值。
+
+(8) 在“MTU”配置项处，输入接口允许通过的MTU 的大小。
+
+(9) 如果还希望设备为连接到设备的客户端（如连接到设备的计算机等）动态分配 IP 地址，则需要勾选“开启DHCP服务”复选框，开启设备的DHCP 服务。
+
+(10) 点击<确定>按钮，完成配置。
+
+图5-7 添加 LAN  
+![添加LAN配置界面，包含GE接口选择、IP地址、子网掩码及DHCP服务设置等参数。](http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/b6f2c61198d8a93319d1665ce976dc13c699d887d20e476ff16826dd8094ab9f.jpg)
+
+[4] [local] [chunk_id=470860748073758740] [score=0.0000] [title=H3CMER系列路由器]
+## 6. 监控信息
+
+• 简介
+
+< 监控信息
+
+显示成员设备的资源监控信息，如CPU利用率、内存利用率、温度以及丢包信息。
+
+
+## 配置步骤
+
+(1) 在拓扑图中单击要查看的成员设备。
+
+(2) 点击<监控信息>按钮，查看监控信息。
+
+图12-27 监控信息  
+![可视化界面，包含拓扑和设备列表选项卡。](http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/4a67c19f801120be71486b83ec5e33a33aa82a819cae299762dda70fde2b0caf.jpg)
+
+![H3C MER系列路由器监控信息中的CPU 0利用率折线图。](http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/13c7511bd49758f8b1dc0da69466566a41a1787da4e8d2d52758930f5ed43f6f.jpg)
+
+![内存利用率趋势图](http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/74c4bde494df8e4380e68e7891debd9ae22c0583e0d5023896e2e13ad1750ca2.jpg)
+
+![H3C路由器设备列表中的温度监控图表](http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/62c62a7b079fda4b5d8f89331f1cf70de9f2ebbb061c1408d20176446778be54.jpg)
+
+[5] [local] [chunk_id=470860748073758618] [score=0.0000] [title=H3CMER系列路由器]
+## 5.1.3 WAN配置
+
+1. 通过物理接口接入广域网配置步骤
+
+(1) 单击导航树中[网络设置/外网配置]菜单项，进入外网配置页面。
+
+(2) 单击“WAN 配置”页签，进入WAN 配置页面。
+
+图5-2 WAN 配置  
+![H3C路由器外网配置页面截图，展示了WAN配置页签下的线路列表及接口状态信息。](http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/c47ad7a1179d72ea2483e2650f6bfae97cd11393e9e4a62148108a1f27d81a99.jpg)  
+当前显示第1页，共1页。当前页共1条数据，已选中1。每页显示：10▼
+
+(3) 在线路列表中，单击指定线路上“操作”区段的“修改”按钮，进入修改WAN 配置页面。
+
+(4) 根据用户实际的上网方式，在“连接模式”配置项处选择对应的连接模式：
+
+ 如果选择连接模式为“PPPoE”：
+
+− 在“上网账号”配置项处，输入运营商提供的PPPoE 接入用户名。
+
+− 在“上网密码”配置项处，输入运营商提供的PPPoE 接入密码。
+
+− “在线方式”为“始终在线”。
+
+ 如果选择连接模式为“DHCP”，将自动从DHCP服务器获取接入广域网的公网IP 地址。
+
+<sub></sub> 如果选择连接模式为“固定地址”：
+
+− 在“IP 地址”配置项处，输入接入广域网的固定IP地址。
+
+− 在“子网掩码”配置项处，输入 IP 地址的掩码或掩码长度，例如 255.255.255.0 或 24。
+
+− 在“网关地址”配置项处，输入接入广域网的网关地址。
+
+− 在“DNS1”和“DNS2”配置项处，输入接入广域网的DNS服务器地址。注意设备优先使用DNS1 进行域名解析。如果解析失败，则使用DNS2 进行域名解析。
+
+(5) 在“MAC 地址”配置项处，根据实际需求选择“使用接口出厂 MAC 地址(XX-XX-XX-XX-XX-XX)”或“使用静态指定的MAC”。如果选择“使用静态指定的MAC”，则在配置项处输入配置的静态 MAC 地址。如需通过运营商分配的公网地址访问外网，则需要配置静态MAC 地址。
+
+(6) 在“NAT 地址转换”配置项处，根据实际需求选择是否启用该功能。局域网中的多台设备共用同一个公网IP 时需要启用此功能。启用“NAT 地址转换”功能后，若勾选“使用地址池转换”，请在下拉框中选择指定地址池来进行NAT 地址转换。
+
+(7) 在“TCP MSS”配置项处，设置接口的TCP报文段的最大长度。
+
+(8) 在“MTU”配置项处，输入接口允许通过的 MTU（Maximum Transmission Unit，最大传输单元）的大小。
+
+(9) 在“链路探测”配置项处，根据实际情况选择是否启用该功能，如果选择启用：
+
+ 在“探测地址”配置项处，输入链路探测的IP地址。
+
+<sub></sub> 在“探测间隔”配置项处，输入链路探测的时间间隔。
+
+启用链路探测功能后，可以对到达指定IP地址的链路状态进行判断，提高链路的可靠性。
+
+(10) 点击<确定>按钮，完成WAN 配置修改。
+
+修改WAN配置  
+![H3C路由器WAN配置修改界面，包含IP地址、子网掩码及链路探测等参数设置。](http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/9b579465bc3a68fdaa5c3efeca797e7b92bd56d567f41365f2e6b19a4c76438a.jpg)
+
+[6] [local] [chunk_id=470860748073758597] [score=0.0000] [title=H3CMER系列路由器]
+## 2.2.3 接口速率
+
+
+## 1. 配置需求
+
+显示设备的接口速率相关信息，例如：上行流量、当前上行速度、下行流量、当前下行速度，上网WAN 接口的状态和上网参数等。还可以对接口进行重连接或者断开操作，刷新接口的显示信息。
+
+
+## 2. 配置步骤
+
+(1) 单击导航树中[系统信息]菜单项，进入系统信息显示页面。
+
+(2) 单击页面上方的“接口速率”区段，可查看接口流量的相关信息。
+
+(3) 点击<重连接>按钮，可重新连接接口。
+
+(4) 点击<断开>按钮，可断开接口连接。
+
+
+## 2.2.4 系统日志
+
+
+## 1. 配置需求
+
+显示设备系统日志相关信息，包括：
+
+• 设备记录的日志信息。
+
+• 日志统计信息。
+
+
+## 2. 配置步骤
+
+单击导航树中[系统信息/]菜单项，进入系统日志显示页面。
+
+(1) 单击导航树中[系统信息]菜单项，进入系统信息显示页面。
+
+(2) 单击页面上方的“系统日志”区段，可查看系统日志的相关信息。
+
+图2-3 系统日志  
+![H3C路由器系统信息显示页面，展示CPU、内存使用率及系统日志等状态。](http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/f9a495ca3b47d37701d9d3a4be2e2ec263d864b5656706dd23c6a6f9ae12a09f.jpg)  
+当前显示第1页，共52页。当前页共10条数据，已选中0。每页显示：10▼
+
+[7] [local] [chunk_id=470860748073758601] [score=0.0000] [title=H3CMER系列路由器]
+## 图2-5 功能向导
+
+![图2-5展示了H3C路由器Web管理界面的功能向导页，包含上网配置、行为、安全及维护等快捷入口。](http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/9f3c3a32fa8724ad48a2c9c681a1a3a9592fbcf6a34a1b628e67db2982e1a996.jpg)
+
+
+## 2.4 获取技术支持
+
+如果用户对产品存有疑问，可以通过本页签提供的联系方式联系我们。包括：
+
+• 热线电话
+
+• 客服邮箱
+
+• 知了社区
+
+• 微信公众号
+
+图2-6 技术支持
+
+
+## 系统信息
+
+技术支持
+
+新华三技术有限公司一直致力于为用户提供最优质的产品，如果您对产品存有疑问，请通过以下方式联系我们：
+
+• 热线电话： 400-810-0504
+
+客服邮箱：service@h3c.com
+
+知了社区：zhiliao.h3c.com
+
+微信公众号：
+
+![H3C微信公众号二维码](http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/45b6542d845a40cb93d6e4d21310c3b95d1cc9aa0127425ed01c16132040ca0c.jpg)
+
+[8] [local] [chunk_id=470860748073758617] [score=0.0000] [title=H3CMER系列路由器]
+## 5 网络设置
+
+
+## 5.1 外网配置
+
+
+## 5.1.1 简介
+
+通常情况下，外网指的就是广域网（WAN，Wide Area Network），广域网是覆盖地理范围相对较广的数据通信网络，Internet就是一个巨大的广域网。
+
+通常在设备上会有多个 WAN 接口，通过配置WAN 接口可以实现设备访问外网。
+
+
+## 5.1.2 场景定义
+
+
+## 1. 配置需求
+
+设备支持单WAN 和多 WAN 两种广域网接入场景。如果用户仅租用了一个运营商网络，则选择单WAN 场景；如果用户租用了两个运营商网络，则使用多WAN 场景。单 WAN 和多WAN 场景的配置方法相同。
+
+
+## 2. 配置步骤
+
+(1) 单击导航树中[网络设置/外网配置]菜单项，进入外网配置页面。
+
+(2) 单击“场景定义”页签，进入场景定义配置页面。
+
+(3) 根据使用场景需求，选择“单WAN 场景”或“多WAN 场景”。
+
+单WAN 场景下，在“线路1”配置项处选择接入广域网的接口。
+
+ 多WAN 场景下，在“线路1”、“线路2”、“线路3”或“线路4”配置项处选择多个接入广域网的接口。
+
+(4) 点击<应用>按钮，完成场景定义配置。
+
+图5-1 场景定义  
+![H3C路由器外网配置页面，展示单WAN与多WAN场景下的接口选择设置。](http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/ba5841928cbdea8a36be918efa71f59e52667b78addb304007b7a3d7d8feddf3.jpg)
+
+【历史对话】
+助手: 您是想问以下哪个产品：H3CMER系列路由器？请明确一下型号。
+用户: 这台路由器怎么登录？
+助手: 您是想问以下哪个产品：H3CMER系列路由器？请明确一下型号。
+用户: 是的
+助手: 根据参考内容，H3C MER系列路由器支持多种登录方式，具体取决于您选择的“可用服务”配置。以下是主要的登录方法：
+
+### 1. Web页面登录
+*   **前提条件**：管理员账户的“可用服务”中需勾选 **WEB**。
+*   **操作步骤**：
+    1.  在浏览器中输入路由器的管理IP地址。
+    2.  输入用户名和密码进行登录。
+    *   *注：如果是通过AC（无线控制器）统一下发密码给AP，终端连接AP后单独设置的登录密码优先级高于AC下发的密码 [2]。*
+
+### 2. Console口登录
+*   **前提条件**：管理员账户的“可用服务”中需勾选 **Console**。
+*   **操作步骤**：使用Console线连接设备Console口，通过串口终端软件（如SecureCRT、PuTTY等）进行本地登录 [1][6]。
+
+### 3. Telnet登录
+*   **前提条件**：管理员账户的“可用服务”中需勾选 **Telnet**。
+*   **操作步骤**：使用Telnet客户端工具访问设备IP，输入用户名和密码登录。该方式安全性较低 [1][6]。
+
+### 4. SSH登录
+*   **前提条件**：管理员账户的“可用服务”中需勾选 **SSH**。
+*   **操作步骤**：使用SSH客户端工具访问设备IP，输入用户名和密码登录。该方式比Telnet更安全 [1][6]。
+
+### 5. FTP登录
+*   **前提条件**：管理员账户的“可用服务”中需勾选 **FTP**。
+*   **操作步骤**：使用FTP客户端访问设备文件系统资源。注意：使用FTP服务的管理员不受“同时在线最大用户数”的限制 [1][6]。
+
+### 如何设置或修改登录权限？
+如果您无法登录或需要添加新的登录方式，请按照以下步骤配置管理账户：
+1.  进入 **[系统工具/管理账户]** 菜单项 [1][6]。
+2.  点击 **<添加>** 按钮创建新账户，或编辑现有账户 [1][6]。
+3.  在 **“可用服务”** 处，勾选您需要使用的登录方式（Console, Telnet, FTP, WEB, SSH） [1][6]。
+4.  设置好用户名、密码及角色（Administrator为最高权限，Operator仅查看权限），点击确定保存 [1][6]。
+
+【图片】
+http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/0ca3e975ff89df150c754ffb10002b9e054841710e79090badd04501f777d2d7.jpg
+http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/23c52b9429a148df1e24e2134ac339331e8eb84a2a4736df22f0690aadeffa7d.jpg
+http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/cc21fb920bda75993a2e2fbc2e1fb86e59f7c664f6c7382d9d0f3883e649e7eb.jpg
+用户: 这份手册是否明确说明 H3C MER 系列路由器支持 Wi-Fi 7？请只根据手册回答。如果没有明确依据，请说明无法确认。
+助手: 根据提供的参考内容，**无法确认** H3C MER 系列路由器的产品手册是否明确说明该系列支持 Wi-Fi 7。
+
+理由如下：
+1. **型号列举**：参考内容 [2] 中仅列出了 H3C MER 系列包含的具体型号为：**MER3220**、**MER5200** 和 **MER8300**。
+2. **功能描述缺失**：参考内容主要涉及系统信息查看（CPU/内存使用率）、快速设置（WAN/LAN配置）、MiniAP管理以及上网行为管理等通用功能介绍，并未提及具体的无线技术标准（如 Wi-Fi 6、Wi-Fi 6E 或 Wi-Fi 7）。
+3. **无相关声明**：在提供的手册片段中，没有任何文字明确说明这些型号支持 Wi-Fi 7 技术。
+
+因此，基于现有资料，不能得出该系列支持 Wi-Fi 7 的结论。
+用户: H3C MER 系列路由器的接口分别有什么用途？如果检索材料中有接口示意图，请一并展示。
+助手: 根据提供的参考内容，H3C MER系列路由器主要涉及以下两类接口的用途：
+
+### 1. LAN接口（内网接口）
+*   **用途**：用于连接内网设备。
+*   **功能配置**：
+    *   可以配置为 **GE接口**（千兆以太网接口），直接指定某个物理接口作为LAN口。
+    *   可以创建 **VLAN接口**，通过划分VLAN ID来隔离不同的内网业务或用户组 [3]。
+    *   支持配置IP地址、子网掩码、TCP MSS、MTU以及开启DHCP服务以动态分配IP给客户端 [3]。
+
+### 2. WAN接口（外网/广域网接口）
+*   **用途**：用于接入互联网或上级网络。
+*   **功能配置**：
+    *   支持多种上网方式：**PPPoE**（拨号）、**DHCP**（自动获取IP）、**固定地址**（静态IP） [7]。
+    *   支持配置NAT地址转换、链路探测、MAC地址克隆等高级功能 [7]。
+    *   在系统信息页面可查看WAN接口的状态、上行/下行流量及速度 [6]。
+
+### 其他提及的接口类型
+*   **Console口**：虽然参考内容未详细展开其具体参数配置步骤，但在登录方式中提到了使用Console线连接设备进行本地管理 [历史对话引用]。
+*   **SmartMC出接口**：在集群管理场景下，可指定一个三层以太网接口作为“出接口”，用于映射成员设备的Web管理页面访问路径 [5]。
+
+---
+
+**关于接口示意图：**
+提供的参考内容中包含了Web管理界面的截图（如LAN配置页面、WAN配置页面、系统信息页面），展示了软件层面的接口配置选项和状态显示，但**没有提供硬件物理接口面板的示意图**（即展示路由器背面或正面具体有哪些物理端口及其标识的图片）。因此，无法展示硬件接口示意图。
+
+【图片】
+http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/7ba4ff428e9938503c4238bf9c2b7ab0af5b453e196d561155753f38d721c688.jpg
+http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/b6f2c61198d8a93319d1665ce976dc13c699d887d20e476ff16826dd8094ab9f.jpg
+http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/c47ad7a1179d72ea2483e2650f6bfae97cd11393e9e4a62148108a1f27d81a99.jpg
+http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/9b579465bc3a68fdaa5c3efeca797e7b92bd56d567f41365f2e6b19a4c76438a.jpg
+用户: 请查询 H3C MER 系列路由器相关的官方安全公告，给出公告日期和官方链接；无法确认的内容请明确说明。
+助手: 根据提供的【参考内容】，**无法确认** H3C MER 系列路由器的官方安全公告日期及链接。
+
+理由如下：
+1. **内容缺失**：提供的参考片段主要包含产品型号介绍（MER3220, MER5200, MER8300）、系统信息查看、功能向导界面截图以及技术支持联系方式 [1][2][3]。
+2. **无安全公告章节**：在给出的文本中，没有专门列出“安全公告”、“漏洞披露”或“补丁发布”的章节，也未提及任何具体的CVE编号、公告日期或指向H3C官网安全页面的URL。
+3. **仅含通用支持渠道**：参考内容 [1] 中提到的技术支持方式包括热线电话、客服邮箱、知了社区和微信公众号，但未提供直接查询历史安全公告的具体网页链接。
+
+因此，基于现有资料，无法给出符合要求的官方安全公告日期和链接。建议您访问新华三集团官方网站（www.h3c.com）的安全中心或支持页面进行查询。
+用户: 这份手册是否明确说明 H3C MER 系列路由器支持 Wi-Fi 7？请只根据手册回答。如果没有明确依据，请说明无法确认
+助手: 根据提供的【参考内容】，**无法确认** H3C MER 系列路由器的产品手册是否明确说明该系列支持 Wi-Fi 7。
+
+理由如下：
+1. **型号列举**：参考内容 [3] 中仅列出了 H3C MER 系列包含的具体型号为：**MER3220**、**MER5200** 和 **MER8300**。
+2. **功能描述缺失**：参考内容主要涉及系统信息查看（CPU/内存使用率）、快速设置（WAN/LAN配置）、MiniAP管理以及上网行为管理等通用功能介绍，并未提及具体的无线技术标准（如 Wi-Fi 6、Wi-Fi 6E 或 Wi-Fi 7）。
+3. **无相关声明**：在提供的手册片段中，没有任何文字明确说明这些型号支持 Wi-Fi 7 技术。
+
+因此，基于现有资料，不能得出该系列支持 Wi-Fi 7 的结论。
+
+
+【相关商品/实体】
+H3CMER系列路由器
+
+【用户问题】
+H3C MER系列路由器的接口分别有什么用途？如果检索材料中有接口示意图，请一并展示。
+
+请回答：
+2026-12-03 21:03:23.221 | DEBUG    | lm_utils.py         :get_llm_client :36   - [LLM客户端] 缓存命中，直接返回实例：模型=qwen3.8-flash，JSON模式=False
+2026-12-03 21:03:23.224 | INFO     | node_answer_output.py:step_3_generate_response:224  - 模式: 流式输出 (Streaming), Session: sess-or40o4hkv0fmx61ra4i
+2026-12-03 21:03:30.501 | INFO     | node_answer_output.py:step_3_generate_response:235  - 流式输出完成，总长度: 1424
+2026-12-03 21:03:30.503 | INFO     | node_answer_output.py:_extract_images_from_docs:291  - 开始提取图片，待处理文档数: 8
+2026-12-03 21:03:30.508 | DEBUG    | node_answer_output.py:_extract_images_from_docs:317  - 文档[0] 正文发现 Markdown 图片: http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/d36d9735f3c777bcd34d3e2416ff8c372fc87e56695923c088fdac6442acae32.jpg
+2026-12-03 21:03:30.516 | DEBUG    | node_answer_output.py:_extract_images_from_docs:317  - 文档[0] 正文发现 Markdown 图片: http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/82f7a52217672261c2e721ce4c5c87f8f689b6f5e15a5633dcc3a93b0da645b3.jpg
+2026-12-03 21:03:30.521 | DEBUG    | node_answer_output.py:_extract_images_from_docs:317  - 文档[2] 正文发现 Markdown 图片: http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/7ba4ff428e9938503c4238bf9c2b7ab0af5b453e196d561155753f38d721c688.jpg
+2026-12-03 21:03:30.523 | DEBUG    | node_answer_output.py:_extract_images_from_docs:317  - 文档[2] 正文发现 Markdown 图片: http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/b6f2c61198d8a93319d1665ce976dc13c699d887d20e476ff16826dd8094ab9f.jpg
+2026-12-03 21:03:30.527 | DEBUG    | node_answer_output.py:_extract_images_from_docs:317  - 文档[3] 正文发现 Markdown 图片: http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/4a67c19f801120be71486b83ec5e33a33aa82a819cae299762dda70fde2b0caf.jpg
+2026-12-03 21:03:30.530 | DEBUG    | node_answer_output.py:_extract_images_from_docs:317  - 文档[3] 正文发现 Markdown 图片: http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/13c7511bd49758f8b1dc0da69466566a41a1787da4e8d2d52758930f5ed43f6f.jpg
+2026-12-03 21:03:30.535 | DEBUG    | node_answer_output.py:_extract_images_from_docs:317  - 文档[3] 正文发现 Markdown 图片: http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/74c4bde494df8e4380e68e7891debd9ae22c0583e0d5023896e2e13ad1750ca2.jpg
+2026-12-03 21:03:30.540 | DEBUG    | node_answer_output.py:_extract_images_from_docs:317  - 文档[3] 正文发现 Markdown 图片: http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/62c62a7b079fda4b5d8f89331f1cf70de9f2ebbb061c1408d20176446778be54.jpg
+2026-12-03 21:03:30.549 | DEBUG    | node_answer_output.py:_extract_images_from_docs:317  - 文档[4] 正文发现 Markdown 图片: http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/c47ad7a1179d72ea2483e2650f6bfae97cd11393e9e4a62148108a1f27d81a99.jpg
+2026-12-03 21:03:30.556 | DEBUG    | node_answer_output.py:_extract_images_from_docs:317  - 文档[4] 正文发现 Markdown 图片: http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/9b579465bc3a68fdaa5c3efeca797e7b92bd56d567f41365f2e6b19a4c76438a.jpg
+2026-12-03 21:03:30.578 | DEBUG    | node_answer_output.py:_extract_images_from_docs:317  - 文档[5] 正文发现 Markdown 图片: http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/f9a495ca3b47d37701d9d3a4be2e2ec263d864b5656706dd23c6a6f9ae12a09f.jpg
+2026-12-03 21:03:30.597 | DEBUG    | node_answer_output.py:_extract_images_from_docs:317  - 文档[6] 正文发现 Markdown 图片: http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/9f3c3a32fa8724ad48a2c9c681a1a3a9592fbcf6a34a1b628e67db2982e1a996.jpg
+2026-12-03 21:03:30.604 | DEBUG    | node_answer_output.py:_extract_images_from_docs:317  - 文档[6] 正文发现 Markdown 图片: http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/45b6542d845a40cb93d6e4d21310c3b95d1cc9aa0127425ed01c16132040ca0c.jpg
+2026-12-03 21:03:30.610 | DEBUG    | node_answer_output.py:_extract_images_from_docs:317  - 文档[7] 正文发现 Markdown 图片: http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/ba5841928cbdea8a36be918efa71f59e52667b78addb304007b7a3d7d8feddf3.jpg
+2026-12-03 21:03:30.615 | INFO     | node_answer_output.py:_extract_images_from_docs:321  - 图片提取完成，共找到 14 张唯一图片: ['http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/d36d9735f3c777bcd34d3e2416ff8c372fc87e56695923c088fdac6442acae32.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/82f7a52217672261c2e721ce4c5c87f8f689b6f5e15a5633dcc3a93b0da645b3.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/7ba4ff428e9938503c4238bf9c2b7ab0af5b453e196d561155753f38d721c688.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/b6f2c61198d8a93319d1665ce976dc13c699d887d20e476ff16826dd8094ab9f.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/4a67c19f801120be71486b83ec5e33a33aa82a819cae299762dda70fde2b0caf.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/13c7511bd49758f8b1dc0da69466566a41a1787da4e8d2d52758930f5ed43f6f.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/74c4bde494df8e4380e68e7891debd9ae22c0583e0d5023896e2e13ad1750ca2.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/62c62a7b079fda4b5d8f89331f1cf70de9f2ebbb061c1408d20176446778be54.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/c47ad7a1179d72ea2483e2650f6bfae97cd11393e9e4a62148108a1f27d81a99.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/9b579465bc3a68fdaa5c3efeca797e7b92bd56d567f41365f2e6b19a4c76438a.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/f9a495ca3b47d37701d9d3a4be2e2ec263d864b5656706dd23c6a6f9ae12a09f.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/9f3c3a32fa8724ad48a2c9c681a1a3a9592fbcf6a34a1b628e67db2982e1a996.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/45b6542d845a40cb93d6e4d21310c3b95d1cc9aa0127425ed01c16132040ca0c.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/ba5841928cbdea8a36be918efa71f59e52667b78addb304007b7a3d7d8feddf3.jpg']
+2026-12-03 21:03:30.620 | INFO     | node_answer_output.py:node_answer_output:387  - ---写入MongoDB历史记录---
+2026-12-03 21:03:30.635 | INFO     | node_answer_output.py:node_answer_output:393  - ---发送 final 事件---图片为：['http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/d36d9735f3c777bcd34d3e2416ff8c372fc87e56695923c088fdac6442acae32.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/82f7a52217672261c2e721ce4c5c87f8f689b6f5e15a5633dcc3a93b0da645b3.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/7ba4ff428e9938503c4238bf9c2b7ab0af5b453e196d561155753f38d721c688.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/b6f2c61198d8a93319d1665ce976dc13c699d887d20e476ff16826dd8094ab9f.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/4a67c19f801120be71486b83ec5e33a33aa82a819cae299762dda70fde2b0caf.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/13c7511bd49758f8b1dc0da69466566a41a1787da4e8d2d52758930f5ed43f6f.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/74c4bde494df8e4380e68e7891debd9ae22c0583e0d5023896e2e13ad1750ca2.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/62c62a7b079fda4b5d8f89331f1cf70de9f2ebbb061c1408d20176446778be54.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/c47ad7a1179d72ea2483e2650f6bfae97cd11393e9e4a62148108a1f27d81a99.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/9b579465bc3a68fdaa5c3efeca797e7b92bd56d567f41365f2e6b19a4c76438a.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/f9a495ca3b47d37701d9d3a4be2e2ec263d864b5656706dd23c6a6f9ae12a09f.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/9f3c3a32fa8724ad48a2c9c681a1a3a9592fbcf6a34a1b628e67db2982e1a996.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/45b6542d845a40cb93d6e4d21310c3b95d1cc9aa0127425ed01c16132040ca0c.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/ba5841928cbdea8a36be918efa71f59e52667b78addb304007b7a3d7d8feddf3.jpg']
+2026-12-03 21:03:30.639 | INFO     | node_answer_output.py:node_answer_output:405  - ---node_answer_output 节点处理结束---
+2026-12-03 21:11:50.722 | INFO     | node_item_name_confirm.py:node_item_name_confirm:447  - >>> node_item_name_confirm: 开始处理
+2026-12-03 21:11:50.742 | INFO     | node_item_name_confirm.py:node_item_name_confirm:462  - Node: 获取到 15 条历史消息，按预算保留 15 条，滚动摘要 0 字符
+2026-12-03 21:11:50.747 | DEBUG    | node_item_name_confirm.py:node_item_name_confirm:469  - Node: 用户消息已初始保存, ID: 6b116a96cd5c04934a1e5cec
+2026-12-03 21:11:50.750 | INFO     | node_item_name_confirm.py:step_3_extract_info:152  - Step 3: 开始提取信息 (LLM)
+2026-12-03 21:11:50.753 | DEBUG    | lm_utils.py         :get_llm_client :36   - [LLM客户端] 缓存命中，直接返回实例：模型=qwen3.8-flash，JSON模式=True
+2026-12-03 21:11:50.760 | INFO     | node_item_name_confirm.py:step_3_extract_info:160  - Step 3: 历史上下文构建完成，长度: 5927 字符 / 约 2717 tokens
+2026-12-03 21:11:50.766 | DEBUG    | load_prompt.py      :load_prompt    :25   - 提示词渲染成功，替换变量：['history_text', 'query']
+2026-12-03 21:11:50.772 | DEBUG    | node_item_name_confirm.py:step_3_extract_info:169  - Step 3: 提示词加载成功，Prompt长度: 6602
+2026-12-03 21:11:50.774 | INFO     | node_item_name_confirm.py:step_3_extract_info:180  - Step 3: 正在调用 LLM 进行提取...
+2026-12-03 21:11:52.272 | DEBUG    | node_item_name_confirm.py:step_3_extract_info:183  - Step 3: LLM 原始响应: {
+    "item_names": ["H3C MER系列路由器"],
+    "rewritten_query": "请查询 H3C MER 系列路由器相关的官方安全公告，给出公告日期和官方链接；无法确认的内容请明确说明。",
+    "topic": "H3C MER系列路由器的官方安全公告",
+    "topic_changed": false
+}
+2026-12-03 21:11:52.275 | INFO     | node_item_name_confirm.py:step_3_extract_info:202  - Step 3: 提取结果解析成功 - 商品名: ['H3C MER系列路由器'], 重写问题: 请查询 H3C MER 系列路由器相关的官方安全公告，给出公告日期和官方链接；无法确认的内容请明确说明。, 主题: H3C MER系列路由器的官方安全公告, 话题切换: False
+2026-12-03 21:11:52.280 | INFO     | node_item_name_confirm.py:step_4_vectorize_and_query:218  - Step 4: 开始向量化检索，目标商品: ['H3C MER系列路由器']
+2026-12-03 21:11:52.284 | INFO     | node_item_name_confirm.py:step_4_vectorize_and_query:232  - Step 4: 正在生成 Embedding (Dense + Sparse)...
+2026-12-03 21:11:52.288 | INFO     | embedding_utils.py  :generate_embeddings:63   - 开始为1条文本生成混合向量嵌入
+2026-12-03 21:11:52.294 | DEBUG    | embedding_utils.py  :get_bge_m3_ef  :16   - BGE-M3模型单例已存在，直接返回实例
+2026-12-03 21:11:53.181 | DEBUG    | embedding_utils.py  :generate_embeddings:69   - 模型编码完成，开始解析稀疏向量格式，共1条
+2026-12-03 21:11:53.185 | SUCCESS  | embedding_utils.py  :generate_embeddings:91   - 1条文本向量生成完成，格式已适配工业级使用
+2026-12-03 21:11:53.189 | INFO     | node_item_name_confirm.py:step_4_vectorize_and_query:234  - Step 4: 向量生成完成，开始 Milvus 搜索 (Collection: kb_item_names)
+2026-12-03 21:11:53.207 | INFO     | milvus_utils.py     :hybrid_search  :192  - Milvus混合搜索完成，集合[kb_item_names]共检索到1条结果
+2026-12-03 21:11:53.210 | DEBUG    | node_item_name_confirm.py:step_4_vectorize_and_query:272  - Step 4: 'H3C MER系列路由器' 匹配项: H3CMER系列路由器 (Score: 0.8532)
+2026-12-03 21:11:53.213 | INFO     | node_item_name_confirm.py:step_4_vectorize_and_query:278  - Step 4: 商品 'H3C MER系列路由器' 检索完成，找到 1 个匹配项
+2026-12-03 21:11:53.216 | INFO     | node_item_name_confirm.py:step_5_align_item_names:294  - Step 5: 开始对齐商品名 (Score Analysis)
+2026-12-03 21:11:53.222 | INFO     | node_item_name_confirm.py:step_5_align_item_names:312  - Step 5: 'H3C MER系列路由器' Top匹配: H3CMER系列路由器(0.853)
+2026-12-03 21:11:53.229 | INFO     | node_item_name_confirm.py:step_5_align_item_names:322  - Step 5: 规则A命中 (Single High) -> 确认: H3CMER系列路由器
+2026-12-03 21:11:53.232 | INFO     | node_item_name_confirm.py:step_5_align_item_names:357  - Step 5: 对齐结果: {'confirmed_item_names': ['H3CMER系列路由器'], 'options': []}
+2026-12-03 21:11:53.237 | INFO     | node_item_name_confirm.py:step_6_check_confirmation:365  - Step 6: 检查确认状态并更新 State
+2026-12-03 21:11:53.241 | INFO     | node_item_name_confirm.py:step_6_check_confirmation:376  - Step 6: [分支A] 存在确认商品名: ['H3CMER系列路由器']
+2026-12-03 21:11:53.245 | INFO     | node_item_name_confirm.py:step_7_write_history:416  - Step 7: 写入会话历史
+2026-12-03 21:11:53.249 | INFO     | node_item_name_confirm.py:step_7_write_history:430  - Step 7: 更新用户消息 (ID: 6b116a96cd5c04934a1e5cec)
+2026-12-03 21:11:53.260 | INFO     | node_item_name_confirm.py:node_item_name_confirm:516  - Node: 处理结束, Final State Item Names: ['H3CMER系列路由器']
+2026-12-03 21:11:53.273 | INFO     | node_search_embedding.py:node_search_embedding:28   - ---search_milvus 开始处理---
+2026-12-03 21:11:53.276 | INFO     | node_search_embedding_hyde.py:node_search_embedding_hyde:156  - ---HyDE (假设文档检索) 节点开始处理---
+2026-12-03 21:11:53.278 | INFO     | node_web_search_mcp.py:node_web_search_mcp:77   - ---node_web_search_mcp 开始处理---
+2026-12-03 21:11:53.279 | INFO     | node_search_embedding.py:node_search_embedding:35   - 核心入参提取: query='请查询 H3C MER 系列路由器相关的官方安全公告，给出公告日期和官方链接；无法确认的内容请明确说明。', item_names=['H3CMER系列路由器']
+2026-12-03 21:11:53.289 | INFO     | node_web_search_mcp.py:node_web_search_mcp:94   - 启动异步 MCP 调用，Query: 请查询 H3C MER 系列路由器相关的官方安全公告，给出公告日期和官方链接；无法确认的内容请明确说明。
+2026-12-03 21:11:53.287 | INFO     | node_search_embedding_hyde.py:node_search_embedding_hyde:171  - HyDE检索入参: query='请查询 H3C MER 系列路由器相关的官方安全公告，给出公告日期和官方链接；无法确认的内容请明确说明。', item_names=['H3CMER系列路由器']
+2026-12-03 21:11:53.292 | INFO     | node_search_embedding.py:node_search_embedding:38   - 开始为文本获取嵌入值: 请查询 H3C MER 系列路由器相关的官方安全公告，给出公告日期和官方链接；无法确认的内容请明确说...
+2026-12-03 21:11:53.301 | INFO     | embedding_utils.py  :generate_embeddings:63   - 开始为1条文本生成混合向量嵌入
+2026-12-03 21:11:53.300 | INFO     | node_search_embedding_hyde.py:node_search_embedding_hyde:176  - Step 1: 开始生成假设性文档 (HyDE Doc)...
+2026-12-03 21:11:53.306 | INFO     | node_search_embedding_hyde.py:step_1_create_hyde_doc:27   - Step 1: 开始生成假设性文档 (HyDE), Query: 请查询 H3C MER 系列路由器相关的官方安全公告，给出公告日期和官方链接；无法确认的内容请明确说明。
+2026-12-03 21:11:53.306 | DEBUG    | embedding_utils.py  :get_bge_m3_ef  :16   - BGE-M3模型单例已存在，直接返回实例
+2026-12-03 21:11:53.315 | DEBUG    | lm_utils.py         :get_llm_client :36   - [LLM客户端] 缓存命中，直接返回实例：模型=qwen3.8-flash，JSON模式=False
+2026-12-03 21:11:53.308 | INFO     | node_web_search_mcp.py:mcp_call       :44   - [MCP] 正在连接百炼 WebSearch 服务: https://dashscope.aliyuncs.com/api/v1/mcps/WebSearch/sse
+2026-12-03 21:11:53.321 | DEBUG    | load_prompt.py      :load_prompt    :25   - 提示词渲染成功，替换变量：['rewritten_query']
+2026-12-03 21:11:53.332 | DEBUG    | node_search_embedding_hyde.py:step_1_create_hyde_doc:34   - Step 1: Prompt加载成功, 长度: 185
+2026-12-03 21:11:53.648 | ERROR    | node_web_search_mcp.py:mcp_call       :60   - [MCP] 调用过程中发生异常: unhandled errors in a TaskGroup (1 sub-exception)
+  + Exception Group Traceback (most recent call last):
+  |
+  |   File "D:\software\anaconda\envs\project1\Lib\threading.py", line 1032, in _bootstrap
+  |     self._bootstrap_inner()
+  |     │    └ <function Thread._bootstrap_inner at 0x0000022AA8199580>
+  |     └ <Thread(ThreadPoolExecutor-3_3, started 56080)>
+  |   File "D:\software\anaconda\envs\project1\Lib\threading.py", line 1075, in _bootstrap_inner
+  |     self.run()
+  |     │    └ <function Thread.run at 0x0000022AA8199260>
+  |     └ <Thread(ThreadPoolExecutor-3_3, started 56080)>
+  |   File "D:\software\anaconda\envs\project1\Lib\threading.py", line 1012, in run
+  |     self._target(*self._args, **self._kwargs)
+  |     │    │        │    │        │    └ {}
+  |     │    │        │    │        └ <Thread(ThreadPoolExecutor-3_3, started 56080)>
+  |     │    │        │    └ (<weakref at 0x0000022B4A0A1440; to 'ContextThreadPoolExecutor' at 0x0000022B42FE6C90>, <_queue.SimpleQueue object at 0x00000...
+  |     │    │        └ <Thread(ThreadPoolExecutor-3_3, started 56080)>
+  |     │    └ <function _worker at 0x0000022AACE14860>
+  |     └ <Thread(ThreadPoolExecutor-3_3, started 56080)>
+  |   File "D:\software\anaconda\envs\project1\Lib\concurrent\futures\thread.py", line 93, in _worker
+  |     work_item.run()
+  |     │         └ <function _WorkItem.run at 0x0000022AACE149A0>
+  |     └ <concurrent.futures.thread._WorkItem object at 0x0000022B421537A0>
+  |   File "D:\software\anaconda\envs\project1\Lib\concurrent\futures\thread.py", line 59, in run
+  |     result = self.fn(*self.args, **self.kwargs)
+  |              │    │   │    │       │    └ {}
+  |              │    │   │    │       └ <concurrent.futures.thread._WorkItem object at 0x0000022B421537A0>
+  |              │    │   │    └ ()
+  |              │    │   └ <concurrent.futures.thread._WorkItem object at 0x0000022B421537A0>
+  |              │    └ functools.partial(<built-in method run of _contextvars.Context object at 0x0000022B440CA900>, <built-in method run of _contex...
+  |              └ <concurrent.futures.thread._WorkItem object at 0x0000022B421537A0>
+  |   File "D:\software\anaconda\envs\project1\Lib\site-packages\langgraph\pregel\_retry.py", line 637, in run_with_retry
+  |     return task.proc.invoke(task.input, config)
+  |            │    │           │    │      └ {'configurable': {'__pregel_runtime': Runtime(context=None, store=None, stream_writer=<function Pregel.stream.<locals>.stream...
+  |            │    │           │    └ <member 'input' of 'PregelExecutableTask' objects>
+  |            │    │           └ PregelExecutableTask(name='node_web_search_mcp', input={'session_id': 'sess-or40o4hkv0fmx61ra4i', 'original_query': '请查询 H3C ...
+  |            │    └ <member 'proc' of 'PregelExecutableTask' objects>
+  |            └ PregelExecutableTask(name='node_web_search_mcp', input={'session_id': 'sess-or40o4hkv0fmx61ra4i', 'original_query': '请查询 H3C ...
+  |   File "D:\software\anaconda\envs\project1\Lib\site-packages\langgraph\_internal\_runnable.py", line 794, in invoke
+  |     input = context.run(step.invoke, input, config, **kwargs)
+  |             │       │   │    │       │      │         └ {}
+  |             │       │   │    │       │      └ {'configurable': {'__pregel_runtime': Runtime(context=None, store=None, stream_writer=<function Pregel.stream.<locals>.stream...
+  |             │       │   │    │       └ {'session_id': 'sess-or40o4hkv0fmx61ra4i', 'original_query': '请查询 H3C MER 系列路由器相关的官方安全公告，给出公告日期和官方链接；无法确认的内容请明确说明。', 'item_na...
+  |             │       │   │    └ <function RunnableCallable.invoke at 0x0000022AADA0A7A0>
+  |             │       │   └ node_web_search_mcp(tags=None, recurse=True, explode_args=False, func_accepts={})
+  |             │       └ <method 'run' of '_contextvars.Context' objects>
+  |             └ <_contextvars.Context object at 0x0000022B440C9300>
+  |   File "D:\software\anaconda\envs\project1\Lib\site-packages\langgraph\_internal\_runnable.py", line 479, in invoke
+  |     ret = self.func(*args, **kwargs)
+  |           │    │     │       └ {}
+  |           │    │     └ ({'session_id': 'sess-or40o4hkv0fmx61ra4i', 'original_query': '请查询 H3C MER 系列路由器相关的官方安全公告，给出公告日期和官方链接；无法确认的内容请明确说明。', 'item_n...
+  |           │    └ <function node_web_search_mcp at 0x0000022B4067B1A0>
+  |           └ node_web_search_mcp(tags=None, recurse=True, explode_args=False, func_accepts={})
+  |
+  |   File "D:\code\project1\app\query_process\agent\nodes\node_web_search_mcp.py", line 117, in node_web_search_mcp
+  |     result = asyncio.run(mcp_call(query))
+  |              │       │   │        └ '请查询 H3C MER 系列路由器相关的官方安全公告，给出公告日期和官方链接；无法确认的内容请明确说明。'
+  |              │       │   └ <function mcp_call at 0x0000022B4067AF20>
+  |              │       └ <function run at 0x0000022AA7AF0680>
+  |              └ <module 'asyncio' from 'D:\\software\\anaconda\\envs\\project1\\Lib\\asyncio\\__init__.py'>
+  |
+  |   File "D:\software\anaconda\envs\project1\Lib\asyncio\runners.py", line 195, in run
+  |     return runner.run(main)
+  |            │      │   └ <coroutine object mcp_call at 0x0000022B4A0EB240>
+  |            │      └ <function Runner.run at 0x0000022AA9C29620>
+  |            └ <asyncio.runners.Runner object at 0x0000022B42F980E0>
+  |   File "D:\software\anaconda\envs\project1\Lib\asyncio\runners.py", line 118, in run
+  |     return self._loop.run_until_complete(task)
+  |            │    │     │                  └ <Task pending name='Task-240' coro=<mcp_call() running at D:\code\project1\app\query_process\agent\nodes\node_web_search_mcp....
+  |            │    │     └ <function BaseEventLoop.run_until_complete at 0x0000022AA9C27240>
+  |            │    └ <ProactorEventLoop running=True closed=False debug=False>
+  |            └ <asyncio.runners.Runner object at 0x0000022B42F980E0>
+  |   File "D:\software\anaconda\envs\project1\Lib\asyncio\base_events.py", line 678, in run_until_complete
+  |     self.run_forever()
+  |     │    └ <function ProactorEventLoop.run_forever at 0x0000022AAA0D19E0>
+  |     └ <ProactorEventLoop running=True closed=False debug=False>
+  |   File "D:\software\anaconda\envs\project1\Lib\asyncio\windows_events.py", line 322, in run_forever
+  |     super().run_forever()
+  |   File "D:\software\anaconda\envs\project1\Lib\asyncio\base_events.py", line 645, in run_forever
+  |     self._run_once()
+  |     │    └ <function BaseEventLoop._run_once at 0x0000022AA9C28FE0>
+  |     └ <ProactorEventLoop running=True closed=False debug=False>
+  |   File "D:\software\anaconda\envs\project1\Lib\asyncio\base_events.py", line 1999, in _run_once
+  |     handle._run()
+  |     │      └ <function Handle._run at 0x0000022AA9B5B420>
+  |     └ <Handle <_asyncio.TaskStepMethWrapper object at 0x0000022B42D93220>()>
+  |   File "D:\software\anaconda\envs\project1\Lib\asyncio\events.py", line 88, in _run
+  |     self._context.run(self._callback, *self._args)
+  |     │    │            │    │           │    └ <member '_args' of 'Handle' objects>
+  |     │    │            │    │           └ <Handle <_asyncio.TaskStepMethWrapper object at 0x0000022B42D93220>()>
+  |     │    │            │    └ <member '_callback' of 'Handle' objects>
+  |     │    │            └ <Handle <_asyncio.TaskStepMethWrapper object at 0x0000022B42D93220>()>
+  |     │    └ <member '_context' of 'Handle' objects>
+  |     └ <Handle <_asyncio.TaskStepMethWrapper object at 0x0000022B42D93220>()>
+  |
+  | > File "D:\code\project1\app\query_process\agent\nodes\node_web_search_mcp.py", line 46, in mcp_call
+  |     await search_mcp.connect()
+  |           │          └ <function _MCPServerWithClientSession.connect at 0x0000022B420409A0>
+  |           └ <agents.mcp.server.MCPServerSse object at 0x0000022B4B610B90>
+  |
+  |   File "D:\software\anaconda\envs\project1\Lib\site-packages\agents\mcp\server.py", line 267, in connect
+  |     transport = await self.exit_stack.enter_async_context(self.create_streams())
+  |                       │    │          │                   │    └ <function MCPServerSse.create_streams at 0x0000022B42042D40>
+  |                       │    │          │                   └ <agents.mcp.server.MCPServerSse object at 0x0000022B4B610B90>
+  |                       │    │          └ <function AsyncExitStack.enter_async_context at 0x0000022AA8152980>
+  |                       │    └ <contextlib.AsyncExitStack object at 0x0000022B4212E480>
+  |                       └ <agents.mcp.server.MCPServerSse object at 0x0000022B4B610B90>
+  |   File "D:\software\anaconda\envs\project1\Lib\contextlib.py", line 659, in enter_async_context
+  |     result = await _enter(cm)
+  |                    │      └ <contextlib._AsyncGeneratorContextManager object at 0x0000022B421C8650>
+  |                    └ <function _AsyncGeneratorContextManager.__aenter__ at 0x0000022AA8151440>
+  |   File "D:\software\anaconda\envs\project1\Lib\contextlib.py", line 210, in __aenter__
+  |     return await anext(self.gen)
+  |                        │    └ <async_generator object sse_client at 0x0000022B4A065010>
+  |                        └ <contextlib._AsyncGeneratorContextManager object at 0x0000022B421C8650>
+  |   File "D:\software\anaconda\envs\project1\Lib\site-packages\mcp\client\sse.py", line 74, in sse_client
+  |     async with anyio.create_task_group() as tg:
+  |                │     │                      └ <anyio._backends._asyncio.TaskGroup object at 0x0000022B42FE6B70>
+  |                │     └ <function create_task_group at 0x0000022AAA4C20C0>
+  |                └ <module 'anyio' from 'C:\\Users\\86183\\AppData\\Roaming\\Python\\Python312\\site-packages\\anyio\\__init__.py'>
+  |   File "C:\Users\86183\AppData\Roaming\Python\Python312\site-packages\anyio\_backends\_asyncio.py", line 847, in __aexit__
+  |     raise BaseExceptionGroup(
+  |
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |
+    |   File "D:\software\anaconda\envs\project1\Lib\site-packages\mcp\client\sse.py", line 163, in sse_client
+    |     endpoint_url = await tg.start(sse_reader)
+    |                          │  │     └ <function sse_client.<locals>.sse_reader at 0x0000022B43064B80>
+    |                          │  └ <function TaskGroup.start at 0x0000022B421AD440>
+    |                          └ <anyio._backends._asyncio.TaskGroup object at 0x0000022B42FE6B70>
+    |   File "C:\Users\86183\AppData\Roaming\Python\Python312\site-packages\anyio\_backends\_asyncio.py", line 1020, in start
+    |     await future
+    |           └ <Future finished exception=RuntimeError('Child exited without calling task_status.started()')>
+    |
+    | RuntimeError: Child exited without calling task_status.started()
+    +------------------------------------
+2026-12-03 21:11:53.678 | WARNING  | node_web_search_mcp.py:node_web_search_mcp:148  - MCP 返回结果为空或无效
+2026-12-03 21:11:53.682 | INFO     | node_web_search_mcp.py:node_web_search_mcp:150  - 结构化搜索结果数量: 0
+2026-12-03 21:11:53.689 | INFO     | node_web_search_mcp.py:node_web_search_mcp:160  - ---node_web_search_mcp 处理结束---
+2026-12-03 21:11:54.588 | DEBUG    | embedding_utils.py  :generate_embeddings:69   - 模型编码完成，开始解析稀疏向量格式，共1条
+2026-12-03 21:11:54.589 | SUCCESS  | embedding_utils.py  :generate_embeddings:91   - 1条文本向量生成完成，格式已适配工业级使用
+2026-12-03 21:11:54.594 | DEBUG    | node_search_embedding.py:node_search_embedding:46   - 向量生成成功: dense_dim=1024, sparse_len=23
+2026-12-03 21:11:54.595 | INFO     | node_search_embedding.py:node_search_embedding:51   - 正在连接到 Milvus 并准备集合 'kb_chunks'...
+2026-12-03 21:11:54.600 | INFO     | node_search_embedding.py:node_search_embedding:66   - 创建搜索请求过滤表达式: item_name in ["H3CMER系列路由器"]
+2026-12-03 21:11:54.603 | INFO     | node_search_embedding.py:node_search_embedding:77   - 开始执行 Milvus 混合检索...
+2026-12-03 21:11:54.623 | INFO     | milvus_utils.py     :hybrid_search  :192  - Milvus混合搜索完成，集合[kb_chunks]共检索到5条结果
+2026-12-03 21:11:54.624 | INFO     | node_search_embedding.py:node_search_embedding:91   - 节点 search_embedding 处理成功，检索到 5 条相关片段
+2026-12-03 21:11:54.628 | DEBUG    | node_search_embedding.py:node_search_embedding:93   - Top1 检索结果示例: {'chunk_id': 470860748073758601, 'distance': 0.8077690601348877, 'entity': {'content': '## 图2-5 功能向导\n\n![图2-5展示了H3C路由器Web管理界面的功能向导页，包含上网配置、行为、安全及维护等快捷入口。](http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/9f3c3a32fa8724ad48a2c9c681a1a3a9592fbcf6a34a1b628e67db2982e1a996.jpg)\n\n\n## 2.4 获取技术支持\n\n如果用户对产品存有疑问，可以通过本页签提供的联系方式联系我们。包括：\n\n• 热线电话\n\n• 客服邮箱\n\n• 知了社区\n\n• 微信公众号\n\n图2-6 技术支持\n\n\n## 系统信息\n\n技术支持\n\n新华三技术有限公司一直致力于为用户提供最优质的产品，如果您对产品存有疑问，请通过以下方式联系我们：\n\n• 热线电话： 400-810-0504\n\n客服邮箱：service@h3c.com\n\n知了社区：zhiliao.h3c.com\n\n微信公众号：\n\n![H3C微信公众号二维码](http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/45b6542d845a40cb93d6e4d21310c3b95d1cc9aa0127425ed01c16132040ca0c.jpg)\n', 'item_name': 'H3CMER系列路由器', 'chunk_id': 470860748073758601}}
+2026-12-03 21:11:55.664 | INFO     | node_search_embedding_hyde.py:step_1_create_hyde_doc:40   - Step 1: 假设文档生成完成, 长度: 256 字符
+2026-12-03 21:11:55.669 | DEBUG    | node_search_embedding_hyde.py:step_1_create_hyde_doc:41   - Step 1: 文档预览: H3C MER系列路由器作为企业级网关设备，其安全维护遵循新华三集团统一的安全响应机制。官方安全公告...
+2026-12-03 21:11:55.681 | INFO     | node_search_embedding_hyde.py:node_search_embedding_hyde:178  - Step 1: 假设文档生成成功 (长度: 256)
+2026-12-03 21:11:55.688 | DEBUG    | node_search_embedding_hyde.py:node_search_embedding_hyde:179  - 假设文档预览: H3C MER系列路由器作为企业级网关设备，其安全维护遵循新华三集团统一的安全响应机制。官方安全公告均发布在“新华三集团技术支持中心”或“H3C安全应急响应中心（H3C-CERT）”官网。
+
+由于ME...
+2026-12-03 21:11:55.699 | INFO     | node_search_embedding_hyde.py:node_search_embedding_hyde:187  - Step 2: 基于假设文档执行 Milvus 混合检索...
+2026-12-03 21:11:55.712 | INFO     | node_search_embedding_hyde.py:step_2_search_embedding_hyde:80   - Step 2: 拼接 Query + HyDE Doc, 总长度: 309
+2026-12-03 21:11:55.717 | INFO     | node_search_embedding_hyde.py:step_2_search_embedding_hyde:83   - Step 2: 正在生成混合向量 (Embedding)...
+2026-12-03 21:11:55.725 | INFO     | embedding_utils.py  :generate_embeddings:63   - 开始为1条文本生成混合向量嵌入
+2026-12-03 21:11:55.735 | DEBUG    | embedding_utils.py  :get_bge_m3_ef  :16   - BGE-M3模型单例已存在，直接返回实例
+2026-12-03 21:12:00.435 | DEBUG    | embedding_utils.py  :generate_embeddings:69   - 模型编码完成，开始解析稀疏向量格式，共1条
+2026-12-03 21:12:00.441 | SUCCESS  | embedding_utils.py  :generate_embeddings:91   - 1条文本向量生成完成，格式已适配工业级使用
+2026-12-03 21:12:00.443 | INFO     | node_search_embedding_hyde.py:step_2_search_embedding_hyde:92   - Step 2: 准备在集合 'kb_chunks' 中执行混合检索
+2026-12-03 21:12:00.447 | INFO     | node_search_embedding_hyde.py:step_2_search_embedding_hyde:100  - Step 2: 应用过滤条件: item_name in ["H3CMER系列路由器"]
+2026-12-03 21:12:00.453 | INFO     | node_search_embedding_hyde.py:step_2_search_embedding_hyde:119  - Step 2: 执行 Hybrid Search, Weights=(0.8, 0.2), TopK=5
+2026-12-03 21:12:00.474 | INFO     | milvus_utils.py     :hybrid_search  :192  - Milvus混合搜索完成，集合[kb_chunks]共检索到5条结果
+2026-12-03 21:12:00.483 | INFO     | node_search_embedding_hyde.py:step_2_search_embedding_hyde:131  - Step 2: 检索完成, 找到 5 个匹配切片
+2026-12-03 21:12:00.485 | INFO     | node_search_embedding_hyde.py:node_search_embedding_hyde:196  - Step 2: 检索完成，召回 5 条相关切片
+2026-12-03 21:12:00.492 | DEBUG    | node_search_embedding_hyde.py:node_search_embedding_hyde:203  - Top1 结果: Score=0.8414740562438965, Content='# H3C MER 系列路由器用户手册
+
+新华三技术有限公司...'
+2026-12-03 21:12:00.496 | INFO     | node_search_embedding_hyde.py:node_search_embedding_hyde:215  - ---HyDE 节点处理结束---
+2026-12-03 21:12:00.506 | INFO     | node_rrf.py         :node_rrf       :152  - ---RRF (倒数排名融合) 开始处理---
+2026-12-03 21:12:00.550 | INFO     | node_rrf.py         :node_rrf       :162  - RRF 输入统计: Embedding源=5条, HyDE源=5条
+2026-12-03 21:12:00.556 | DEBUG    | node_rrf.py         :node_rrf       :166  - Embedding源 chunk_ids (前5个): [470860748073758601, 470860748073758595, 470860748073758587, 470860748073758713, 470860748073758600]
+2026-12-03 21:12:00.562 | DEBUG    | node_rrf.py         :node_rrf       :168  - HyDE源 chunk_ids (前5个): [470860748073758587, 470860748073758601, 470860748073758595, 470860748073758600, 470860748073758740]
+2026-12-03 21:12:00.573 | INFO     | node_rerank.py      :node_rerank    :251  - ---Rerank (重排序) 节点开始处理---
+2026-12-03 21:12:00.580 | INFO     | node_rerank.py      :step_1_merge_docs:46   - Step 1: 开始合并文档 - 本地RRF源: 6条, 联网Web源: 0条
+2026-12-03 21:12:00.606 | INFO     | node_rerank.py      :step_1_merge_docs:108  - Step 1: 文档合并完成，共输出 6 条标准化文档
+2026-12-03 21:12:00.611 | INFO     | node_rerank.py      :step_2_rerank_docs:125  - Step 2: 开始重排序 (Rerank), 待排序文档数: 6
+2026-12-03 21:12:00.614 | ERROR    | node_rerank.py      :step_2_rerank_docs:177  - Step 2: 重排序过程发生异常: Repo id must use alphanumeric chars, '-', '_' or '.'. The name cannot start or end with '-' or '.' and the maximum length is 96: 'D:\ai_models\modelscope_cache\models\rerank\BAAI\bge-reranker-large'.
+2026-12-03 21:12:01.066 | INFO     | node_rerank.py      :step_3_topk    :236  - Step 3: 截断完成，保留前 6 条文档 (TopK=6)
+2026-12-03 21:12:01.075 | DEBUG    | node_rerank.py      :step_3_topk    :240  - Step 3: Top3 文档预览: 470860748073758601(0.000), 470860748073758587(0.000), 470860748073758595(0.000)
+2026-12-03 21:12:01.081 | INFO     | node_rerank.py      :node_rerank    :261  - Rerank 节点处理结束, 最终输出 6 条文档
+2026-12-03 21:12:01.089 | INFO     | node_answer_output.py:node_answer_output:368  - ---node_answer_output (答案生成) 节点开始处理---
+2026-12-03 21:12:01.104 | DEBUG    | load_prompt.py      :load_prompt    :25   - 提示词渲染成功，替换变量：['context', 'history', 'item_names', 'question']
+2026-12-03 21:12:01.110 | INFO     | node_answer_output.py:step_2_construct_prompt:198  - Prompt 组装完成：资料 1835 tokens（6 条候选），历史 2501 tokens，总计约 4483 tokens
+2026-12-03 21:12:01.115 | INFO     | node_answer_output.py:step_3_generate_response:211  - ---Step 3: 开始生成回答 (LLM Generation)---
+2026-12-03 21:12:01.124 | DEBUG    | node_answer_output.py:step_3_generate_response:212  - 最终Prompt内容: 你是一个智能助手，请根据参考内容回答用户的问题。
+要求：
+1 尽量基于【参考内容】和【用户问题】 作答，不要编造不存在的事实。
+2 如果用户的问题需要通过图片来辅助说明（例如：外观、结构、接线、示意图等）,图片只能来自于本地切片文本中的图片，请在答案最后追加一个独立的图片区块，格式严格如下：
+【图片】
+<图片URL1>
+<图片URL2>
+（每行一个URL；如果没有合适图片则不要输出【图片】区块）
+
+【参考内容】
+[1] [local] [chunk_id=470860748073758601] [score=0.0000] [title=H3CMER系列路由器]
+## 图2-5 功能向导
+
+![图2-5展示了H3C路由器Web管理界面的功能向导页，包含上网配置、行为、安全及维护等快捷入口。](http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/9f3c3a32fa8724ad48a2c9c681a1a3a9592fbcf6a34a1b628e67db2982e1a996.jpg)
+
+
+## 2.4 获取技术支持
+
+如果用户对产品存有疑问，可以通过本页签提供的联系方式联系我们。包括：
+
+• 热线电话
+
+• 客服邮箱
+
+• 知了社区
+
+• 微信公众号
+
+图2-6 技术支持
+
+
+## 系统信息
+
+技术支持
+
+新华三技术有限公司一直致力于为用户提供最优质的产品，如果您对产品存有疑问，请通过以下方式联系我们：
+
+• 热线电话： 400-810-0504
+
+客服邮箱：service@h3c.com
+
+知了社区：zhiliao.h3c.com
+
+微信公众号：
+
+![H3C微信公众号二维码](http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/45b6542d845a40cb93d6e4d21310c3b95d1cc9aa0127425ed01c16132040ca0c.jpg)
+
+[2] [local] [chunk_id=470860748073758587] [score=0.0000] [title=H3CMER系列路由器]
+# H3C MER 系列路由器用户手册
+
+新华三技术有限公司http://www.h3c.com
+
+Copyright © 2019-2021 新华三技术有限公司及其许可者 版权所有，保留一切权利。
+
+未经本公司书面许可，任何单位和个人不得擅自摘抄、复制本书内容的部分或全部，并不得以任何形式传播。
+
+除新华三技术有限公司的商标外，本手册中出现的其它公司的商标、产品标识及商品名称，由各自权利人拥有。
+
+由于产品版本升级或其他原因，本手册内容有可能变更。H3C保留在没有任何通知或者提示的情况下对本手册的内容进行修改的权利。本手册仅作为使用指导，H3C尽全力在本手册中提供准确的信息，但是 H3C 并不确保手册内容完全没有错误，本手册中的所有陈述、信息和建议也不构成任何明示或暗示的担保。
+
+
+## 前 言
+
+《H3C MER系列路由器 用户手册》将会详细地指导您如何通过 Web设置页面或命令行对设备进行本地管理。
+
+前言部分包含如下内容：
+
+• 读者对象
+
+• 本书约定
+
+资料意见反馈
+
+
+## 读者对象
+
+本手册主要适用于如下工程师：
+
+网络规划人员
+
+• 现场技术支持与维护人员
+
+• 负责网络配置和维护的网络管理员
+
+[3] [local] [chunk_id=470860748073758595] [score=0.0000] [title=H3CMER系列路由器]
+## 产品介绍
+
+H3C MER 系列路由器包括如下型号：
+
+MER3220
+
+MER5200
+
+MER8300
+
+![H3C MER系列路由器产品介绍及系统信息简介](http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/d36d9735f3c777bcd34d3e2416ff8c372fc87e56695923c088fdac6442acae32.jpg)
+
+
+## 说明
+
+设备机箱外观和安装方法请参见对应款型的安装指导或者硬件描述。
+
+
+## 2 系统信息
+
+
+## 2.1 简介
+
+系统信息将展示设备的运行情况，基本功能的配置向导和技术支持信息。
+
+
+## 2.2 查看系统信息
+
+
+## 2.2.1 CPU使用率和内存使用率
+
+
+## 1. 配置需求
+
+显示设备CPU使用率和内存使用率相关信息，包括：
+
+• CPU的当前使用率、平均使用率。
+
+• 内存的当前使用率、平均使用率。
+
+
+## 2. 配置步骤
+
+(1) 单击导航树中[系统信息]菜单项，进入系统信息显示页面。
+
+(2) 单击页面上方的“CPU使用率”区段或“内存使用率”区段，可查看CPU或内存的当前使用率、平均使用率。
+
+图2-1 CPU使用率和内存使用率  
+![**图2-1 CPU使用率和内存使用率**](http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/82f7a52217672261c2e721ce4c5c87f8f689b6f5e15a5633dcc3a93b0da645b3.jpg)
+
+[4] [local] [chunk_id=470860748073758600] [score=0.0000] [title=H3CMER系列路由器]
+## • 接入安全
+
+<sub></sub> 用户管理：单击“用户管理”链接，页面自动跳转至用户管理的用户设置页面。
+
+ IPsec 策略：单击“IPsec 策略”链接，页面自动跳转至 IPsec VPN 的 IPsec 策略页面。
+
+ 本地（微信/Portal）认证：单击“本地（微信/portal）认证”链接，页面自动跳转至 Portal认证的认证设置页面。
+
+ MAC 地址过滤：单击“MAC 地址过滤”链接，页面自动跳转至MAC 地址过滤的 MAC 地址设置页面。
+
+<sub></sub> 防火墙：单击“防火墙”链接，页面自动跳转至防火墙页面。
+
+ ARP 攻击防御：单击“ARP 攻击防御”链接，页面自动跳转至ARP攻击防御的动态ARP表项学习页面。
+
+
+## • 设备维护
+
+<sub></sub> 配置管理：单击“配置管理”链接，页面自动跳转至配置管理的查看当前配置页面。
+
+<sub></sub> 重新启动：单击“重新启动”链接，页面自动跳转至重新启动的立即重启页面。
+
+系统升级：单击“系统升级”链接，页面自动跳转至系统升级的版本升级页面。
+
+ 远程管理（Web,Telnet）：单击“远程管理（Web,Telnet）”链接，页面自动跳转至远程管理的Ping 页面。
+
+<sub></sub> 用户 $\mathsf { F A O : }$ 单击“用户 $\mathsf { F A O } ^ { \prime \prime }$ 链接，页面自动跳转至用户FAQ页面。
+
+ 网络诊断：单击“网络诊断”链接，页面自动跳转至网络诊断的Tracert 页面。
+
+[5] [local] [chunk_id=470860748073758713] [score=0.0000] [title=H3CMER系列路由器]
+## 1. 上传
+
+图11-25 上传文件  
+![H3C路由器系统升级文件上传界面](http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/a28b3a82a3fe7cd593cdf66ef80a556e91d9fb922cfe31d8287e7dec4dcbd9c4.jpg)
+
+[6] [local] [chunk_id=470860748073758740] [score=0.0000] [title=H3CMER系列路由器]
+## 6. 监控信息
+
+• 简介
+
+< 监控信息
+
+显示成员设备的资源监控信息，如CPU利用率、内存利用率、温度以及丢包信息。
+
+
+## 配置步骤
+
+(1) 在拓扑图中单击要查看的成员设备。
+
+(2) 点击<监控信息>按钮，查看监控信息。
+
+图12-27 监控信息  
+![可视化界面，包含拓扑和设备列表选项卡。](http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/4a67c19f801120be71486b83ec5e33a33aa82a819cae299762dda70fde2b0caf.jpg)
+
+![H3C MER系列路由器监控信息中的CPU 0利用率折线图。](http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/13c7511bd49758f8b1dc0da69466566a41a1787da4e8d2d52758930f5ed43f6f.jpg)
+
+![内存利用率趋势图](http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/74c4bde494df8e4380e68e7891debd9ae22c0583e0d5023896e2e13ad1750ca2.jpg)
+
+![H3C路由器设备列表中的温度监控图表](http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/62c62a7b079fda4b5d8f89331f1cf70de9f2ebbb061c1408d20176446778be54.jpg)
+
+【历史对话】
+用户: 是…
+助手: 根据参考内容，H3C MER系列路由器支持多种登录方式，具体取决于您选择的“可用服务”配置。以下是主要的登录方法：
+
+### 1. Web页面登录
+*   **前提条件**：管理员账户的“可用服务”中需勾选 **WEB**。
+*   **操作步骤**：
+    1.  在浏览器中输入路由器的管理IP地址。
+    2.  输入用户名和密码进行登录。
+    *   *注：如果是通过AC（无线控制器）统一下发密码给AP，终端连接AP后单独设置的登录密码优先级高于AC下发的密码 [2]。*
+
+### 2. Console口登录
+*   **前提条件**：管理员账户的“可用服务”中需勾选 **Console**。
+*   **操作步骤**：使用Console线连接设备Console口，通过串口终端软件（如SecureCRT、PuTTY等）进行本地登录 [1][6]。
+
+### 3. Telnet登录
+*   **前提条件**：管理员账户的“可用服务”中需勾选 **Telnet**。
+*   **操作步骤**：使用Telnet客户端工具访问设备IP，输入用户名和密码登录。该方式安全性较低 [1][6]。
+
+### 4. SSH登录
+*   **前提条件**：管理员账户的“可用服务”中需勾选 **SSH**。
+*   **操作步骤**：使用SSH客户端工具访问设备IP，输入用户名和密码登录。该方式比Telnet更安全 [1][6]。
+
+### 5. FTP登录
+*   **前提条件**：管理员账户的“可用服务”中需勾选 **FTP**。
+*   **操作步骤**：使用FTP客户端访问设备文件系统资源。注意：使用FTP服务的管理员不受“同时在线最大用户数”的限制 [1][6]。
+
+### 如何设置或修改登录权限？
+如果您无法登录或需要添加新的登录方式，请按照以下步骤配置管理账户：
+1.  进入 **[系统工具/管理账户]** 菜单项 [1][6]。
+2.  点击 **<添加>** 按钮创建新账户，或编辑现有账户 [1][6]。
+3.  在 **“可用服务”** 处，勾选您需要使用的登录方式（Console, Telnet, FTP, WEB, SSH） [1][6]。
+4.  设置好用户名、密码及角色（Administrator为最高权限，Operator仅查看权限），点…
+用户: 这份手册是否明确说明 H3C MER 系列路由器支持 Wi-Fi 7？请只根据手册回答。如果没有明确依据，请说明无法确认。
+助手: 根据提供的参考内容，**无法确认** H3C MER 系列路由器的产品手册是否明确说明该系列支持 Wi-Fi 7。
+
+理由如下：
+1. **型号列举**：参考内容 [2] 中仅列出了 H3C MER 系列包含的具体型号为：**MER3220**、**MER5200** 和 **MER8300**。
+2. **功能描述缺失**：参考内容主要涉及系统信息查看（CPU/内存使用率）、快速设置（WAN/LAN配置）、MiniAP管理以及上网行为管理等通用功能介绍，并未提及具体的无线技术标准（如 Wi-Fi 6、Wi-Fi 6E 或 Wi-Fi 7）。
+3. **无相关声明**：在提供的手册片段中，没有任何文字明确说明这些型号支持 Wi-Fi 7 技术。
+
+因此，基于现有资料，不能得出该系列支持 Wi-Fi 7 的结论。
+用户: H3C MER 系列路由器的接口分别有什么用途？如果检索材料中有接口示意图，请一并展示。
+助手: 根据提供的参考内容，H3C MER系列路由器主要涉及以下两类接口的用途：
+
+### 1. LAN接口（内网接口）
+*   **用途**：用于连接内网设备。
+*   **功能配置**：
+    *   可以配置为 **GE接口**（千兆以太网接口），直接指定某个物理接口作为LAN口。
+    *   可以创建 **VLAN接口**，通过划分VLAN ID来隔离不同的内网业务或用户组 [3]。
+    *   支持配置IP地址、子网掩码、TCP MSS、MTU以及开启DHCP服务以动态分配IP给客户端 [3]。
+
+### 2. WAN接口（外网/广域网接口）
+*   **用途**：用于接入互联网或上级网络。
+*   **功能配置**：
+    *   支持多种上网方式：**PPPoE**（拨号）、**DHCP**（自动获取IP）、**固定地址**（静态IP） [7]。
+    *   支持配置NAT地址转换、链路探测、MAC地址克隆等高级功能 [7]。
+    *   在系统信息页面可查看WAN接口的状态、上行/下行流量及速度 [6]。
+
+### 其他提及的接口类型
+*   **Console口**：虽然参考内容未详细展开其具体参数配置步骤，但在登录方式中提到了使用Console线连接设备进行本地管理 [历史对话引用]。
+*   **SmartMC出接口**：在集群管理场景下，可指定一个三层以太网接口作为“出接口”，用于映射成员设备的Web管理页面访问路径 [5]。
+
+---
+
+**关于接口示意图：**
+提供的参考内容中包含了Web管理界面的截图（如LAN配置页面、WAN配置页面、系统信息页面），展示了软件层面的接口配置选项和状态显示，但**没有提供硬件物理接口面板的示意图**（即展示路由器背面或正面具体有哪些物理端口及其标识的图片）。因此，无法展示硬件接口示意图。
+
+【图片】
+http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/7ba4ff428e9938503c4238bf9c2b7ab0af5b453e196d561155753f38d721c688.jpg
+http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/b6f2c61198d8a93319d1665ce976dc13c699d887d20e476ff16826dd8094ab9f.jpg
+http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/c47ad7a1179d72ea2483e2650f6bfae97cd11393e9e4a62148108a1f27d81a99.jpg
+http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/9b579465bc3a68fdaa5c3efeca797e7b92bd56d567f41365f2e6b19a4c76438a.jpg
+用户: 请查询 H3C MER 系列路由器相关的官方安全公告，给出公告日期和官方链接；无法确认的内容请明确说明。
+助手: 根据提供的【参考内容】，**无法确认** H3C MER 系列路由器的官方安全公告日期及链接。
+
+理由如下：
+1. **内容缺失**：提供的参考片段主要包含产品型号介绍（MER3220, MER5200, MER8300）、系统信息查看、功能向导界面截图以及技术支持联系方式 [1][2][3]。
+2. **无安全公告章节**：在给出的文本中，没有专门列出“安全公告”、“漏洞披露”或“补丁发布”的章节，也未提及任何具体的CVE编号、公告日期或指向H3C官网安全页面的URL。
+3. **仅含通用支持渠道**：参考内容 [1] 中提到的技术支持方式包括热线电话、客服邮箱、知了社区和微信公众号，但未提供直接查询历史安全公告的具体网页链接。
+
+因此，基于现有资料，无法给出符合要求的官方安全公告日期和链接。建议您访问新华三集团官方网站（www.h3c.com）的安全中心或支持页面进行查询。
+用户: 这份手册是否明确说明 H3C MER 系列路由器支持 Wi-Fi 7？请只根据手册回答。如果没有明确依据，请说明无法确认
+助手: 根据提供的【参考内容】，**无法确认** H3C MER 系列路由器的产品手册是否明确说明该系列支持 Wi-Fi 7。
+
+理由如下：
+1. **型号列举**：参考内容 [3] 中仅列出了 H3C MER 系列包含的具体型号为：**MER3220**、**MER5200** 和 **MER8300**。
+2. **功能描述缺失**：参考内容主要涉及系统信息查看（CPU/内存使用率）、快速设置（WAN/LAN配置）、MiniAP管理以及上网行为管理等通用功能介绍，并未提及具体的无线技术标准（如 Wi-Fi 6、Wi-Fi 6E 或 Wi-Fi 7）。
+3. **无相关声明**：在提供的手册片段中，没有任何文字明确说明这些型号支持 Wi-Fi 7 技术。
+
+因此，基于现有资料，不能得出该系列支持 Wi-Fi 7 的结论。
+用户: H3C MER 系列路由器的接口分别有什么用途？如果检索材料中有接口示意图，请一并展示。
+助手: 根据提供的参考内容，H3C MER系列路由器主要涉及以下两类接口的用途：
+
+### 1. LAN接口（内网接口）
+*   **用途**：用于连接内网设备。
+*   **功能配置**：
+    *   可以配置为 **GE接口**（千兆以太网接口），直接指定某个物理接口作为LAN口。
+    *   可以创建 **VLAN接口**，通过划分VLAN ID来隔离不同的内网业务或用户组 [3]。
+    *   支持配置IP地址、子网掩码、TCP MSS、MTU以及开启DHCP服务以动态分配IP给客户端 [3]。
+
+### 2. WAN接口（外网/广域网接口）
+*   **用途**：用于接入互联网或上级网络。
+*   **功能配置**：
+    *   支持多种上网方式：**PPPoE**（拨号）、**DHCP**（自动获取IP）、**固定地址**（静态IP） [5]。
+    *   支持配置NAT地址转换、链路探测、MAC地址克隆等高级功能 [5]。
+    *   在系统信息页面可查看WAN接口的状态、上行/下行流量及速度 [6]。
+
+### 其他提及的接口类型
+*   **Console口**：虽然参考内容未详细展开其具体参数配置步骤，但在登录方式中提到了使用Console线连接设备进行本地管理 [历史对话引用]。
+*   **SmartMC出接口**：在集群管理场景下，可指定一个三层以太网接口作为“出接口”，用于映射成员设备的Web管理页面访问路径 [4]。
+
+---
+
+**关于接口示意图：**
+提供的参考内容中包含了Web管理界面的截图（如LAN配置页面、WAN配置页面、系统信息页面），展示了软件层面的接口配置选项和状态显示，但**没有提供硬件物理接口面板的示意图**（即展示路由器背面或正面具体有哪些物理端口及其标识的图片）。因此，无法展示硬件接口示意图。
+
+【图片】
+http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/7ba4ff428e9938503c4238bf9c2b7ab0af5b453e196d561155753f38d721c688.jpg
+http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/b6f2c61198d8a93319d1665ce976dc13c699d887d20e476ff16826dd8094ab9f.jpg
+http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/c47ad7a1179d72ea2483e2650f6bfae97cd11393e9e4a62148108a1f27d81a99.jpg
+http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/9b579465bc3a68fdaa5c3efeca797e7b92bd56d567f41365f2e6b19a4c76438a.jpg
+
+
+【相关商品/实体】
+H3CMER系列路由器
+
+【用户问题】
+请查询 H3C MER 系列路由器相关的官方安全公告，给出公告日期和官方链接；无法确认的内容请明确说明。
+
+请回答：
+2026-12-03 21:12:01.140 | DEBUG    | lm_utils.py         :get_llm_client :36   - [LLM客户端] 缓存命中，直接返回实例：模型=qwen3.8-flash，JSON模式=False
+2026-12-03 21:12:01.152 | INFO     | node_answer_output.py:step_3_generate_response:224  - 模式: 流式输出 (Streaming), Session: sess-or40o4hkv0fmx61ra4i
+2026-12-03 21:12:03.629 | INFO     | node_answer_output.py:step_3_generate_response:235  - 流式输出完成，总长度: 394
+2026-12-03 21:12:03.634 | INFO     | node_answer_output.py:_extract_images_from_docs:291  - 开始提取图片，待处理文档数: 6
+2026-12-03 21:12:03.637 | DEBUG    | node_answer_output.py:_extract_images_from_docs:317  - 文档[0] 正文发现 Markdown 图片: http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/9f3c3a32fa8724ad48a2c9c681a1a3a9592fbcf6a34a1b628e67db2982e1a996.jpg
+2026-12-03 21:12:03.642 | DEBUG    | node_answer_output.py:_extract_images_from_docs:317  - 文档[0] 正文发现 Markdown 图片: http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/45b6542d845a40cb93d6e4d21310c3b95d1cc9aa0127425ed01c16132040ca0c.jpg
+2026-12-03 21:12:03.645 | DEBUG    | node_answer_output.py:_extract_images_from_docs:317  - 文档[2] 正文发现 Markdown 图片: http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/d36d9735f3c777bcd34d3e2416ff8c372fc87e56695923c088fdac6442acae32.jpg
+2026-12-03 21:12:03.648 | DEBUG    | node_answer_output.py:_extract_images_from_docs:317  - 文档[2] 正文发现 Markdown 图片: http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/82f7a52217672261c2e721ce4c5c87f8f689b6f5e15a5633dcc3a93b0da645b3.jpg
+2026-12-03 21:12:03.653 | DEBUG    | node_answer_output.py:_extract_images_from_docs:317  - 文档[4] 正文发现 Markdown 图片: http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/a28b3a82a3fe7cd593cdf66ef80a556e91d9fb922cfe31d8287e7dec4dcbd9c4.jpg
+2026-12-03 21:12:03.657 | DEBUG    | node_answer_output.py:_extract_images_from_docs:317  - 文档[5] 正文发现 Markdown 图片: http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/4a67c19f801120be71486b83ec5e33a33aa82a819cae299762dda70fde2b0caf.jpg
+2026-12-03 21:12:03.663 | DEBUG    | node_answer_output.py:_extract_images_from_docs:317  - 文档[5] 正文发现 Markdown 图片: http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/13c7511bd49758f8b1dc0da69466566a41a1787da4e8d2d52758930f5ed43f6f.jpg
+2026-12-03 21:12:03.666 | DEBUG    | node_answer_output.py:_extract_images_from_docs:317  - 文档[5] 正文发现 Markdown 图片: http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/74c4bde494df8e4380e68e7891debd9ae22c0583e0d5023896e2e13ad1750ca2.jpg
+2026-12-03 21:12:03.670 | DEBUG    | node_answer_output.py:_extract_images_from_docs:317  - 文档[5] 正文发现 Markdown 图片: http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/62c62a7b079fda4b5d8f89331f1cf70de9f2ebbb061c1408d20176446778be54.jpg
+2026-12-03 21:12:03.673 | INFO     | node_answer_output.py:_extract_images_from_docs:321  - 图片提取完成，共找到 9 张唯一图片: ['http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/9f3c3a32fa8724ad48a2c9c681a1a3a9592fbcf6a34a1b628e67db2982e1a996.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/45b6542d845a40cb93d6e4d21310c3b95d1cc9aa0127425ed01c16132040ca0c.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/d36d9735f3c777bcd34d3e2416ff8c372fc87e56695923c088fdac6442acae32.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/82f7a52217672261c2e721ce4c5c87f8f689b6f5e15a5633dcc3a93b0da645b3.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/a28b3a82a3fe7cd593cdf66ef80a556e91d9fb922cfe31d8287e7dec4dcbd9c4.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/4a67c19f801120be71486b83ec5e33a33aa82a819cae299762dda70fde2b0caf.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/13c7511bd49758f8b1dc0da69466566a41a1787da4e8d2d52758930f5ed43f6f.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/74c4bde494df8e4380e68e7891debd9ae22c0583e0d5023896e2e13ad1750ca2.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/62c62a7b079fda4b5d8f89331f1cf70de9f2ebbb061c1408d20176446778be54.jpg']
+2026-12-03 21:12:03.677 | INFO     | node_answer_output.py:node_answer_output:387  - ---写入MongoDB历史记录---
+2026-12-03 21:12:03.686 | INFO     | node_answer_output.py:node_answer_output:393  - ---发送 final 事件---图片为：['http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/9f3c3a32fa8724ad48a2c9c681a1a3a9592fbcf6a34a1b628e67db2982e1a996.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/45b6542d845a40cb93d6e4d21310c3b95d1cc9aa0127425ed01c16132040ca0c.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/d36d9735f3c777bcd34d3e2416ff8c372fc87e56695923c088fdac6442acae32.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/82f7a52217672261c2e721ce4c5c87f8f689b6f5e15a5633dcc3a93b0da645b3.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/a28b3a82a3fe7cd593cdf66ef80a556e91d9fb922cfe31d8287e7dec4dcbd9c4.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/4a67c19f801120be71486b83ec5e33a33aa82a819cae299762dda70fde2b0caf.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/13c7511bd49758f8b1dc0da69466566a41a1787da4e8d2d52758930f5ed43f6f.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/74c4bde494df8e4380e68e7891debd9ae22c0583e0d5023896e2e13ad1750ca2.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/62c62a7b079fda4b5d8f89331f1cf70de9f2ebbb061c1408d20176446778be54.jpg']
+2026-12-03 21:12:03.689 | INFO     | node_answer_output.py:node_answer_output:405  - ---node_answer_output 节点处理结束---
+2026-12-03 22:18:35.554 | INFO     | node_item_name_confirm.py:node_item_name_confirm:447  - >>> node_item_name_confirm: 开始处理
+2026-12-03 22:18:35.889 | INFO     | node_item_name_confirm.py:node_item_name_confirm:462  - Node: 获取到 0 条历史消息，按预算保留 0 条，滚动摘要 0 字符
+2026-12-03 22:18:35.894 | DEBUG    | node_item_name_confirm.py:node_item_name_confirm:469  - Node: 用户消息已初始保存, ID: 6b117a3b2708d7d94dc33f9a
+2026-12-03 22:18:35.896 | INFO     | node_item_name_confirm.py:step_3_extract_info:152  - Step 3: 开始提取信息 (LLM)
+2026-12-03 22:18:35.901 | INFO     | lm_utils.py         :get_llm_client :44   - [LLM客户端] 开始初始化新实例：模型=qwen3.8-flash，JSON模式=True
+2026-12-03 22:18:35.905 | DEBUG    | lm_utils.py         :get_llm_client :54   - [LLM客户端] 已开启JSON输出模式，模型将返回标准JSON结构
+2026-12-03 22:18:38.676 | INFO     | lm_utils.py         :get_llm_client :71   - [LLM客户端] 实例初始化成功并缓存：模型=qwen3.8-flash，JSON模式=True
+2026-12-03 22:18:38.680 | INFO     | node_item_name_confirm.py:step_3_extract_info:160  - Step 3: 历史上下文构建完成，长度: 0 字符 / 约 0 tokens
+2026-12-03 22:18:38.688 | DEBUG    | load_prompt.py      :load_prompt    :25   - 提示词渲染成功，替换变量：['history_text', 'query']
+2026-12-03 22:18:38.693 | DEBUG    | node_item_name_confirm.py:step_3_extract_info:169  - Step 3: 提示词加载成功，Prompt长度: 675
+2026-12-03 22:18:38.695 | INFO     | node_item_name_confirm.py:step_3_extract_info:180  - Step 3: 正在调用 LLM 进行提取...
+2026-12-03 22:18:40.177 | DEBUG    | node_item_name_confirm.py:step_3_extract_info:183  - Step 3: LLM 原始响应: {
+    "item_names": [
+        "H3C MER 系列路由器"
+    ],
+    "rewritten_query": "请查询 H3C MER 系列路由器相关的官方安全公告，给出公告日期和官方链接；无法确认的内容请明确说明。",
+    "topic": "H3C MER 系列路由器的官方安全公告查询",
+    "topic_changed": true
+}
+2026-12-03 22:18:40.181 | INFO     | node_item_name_confirm.py:step_3_extract_info:202  - Step 3: 提取结果解析成功 - 商品名: ['H3C MER 系列路由器'], 重写问题: 请查询 H3C MER 系列路由器相关的官方安全公告，给出公告日期和官方链接；无法确认的内容请明确说明。, 主题: H3C MER 系列路由器的官方安全公告查询, 话题切换: True
+2026-12-03 22:18:40.184 | INFO     | node_item_name_confirm.py:step_4_vectorize_and_query:218  - Step 4: 开始向量化检索，目标商品: ['H3C MER 系列路由器']
+2026-12-03 22:18:40.270 | INFO     | milvus_utils.py     :get_milvus_client:27   - Milvus客户端连接成功
+2026-12-03 22:18:40.275 | INFO     | node_item_name_confirm.py:step_4_vectorize_and_query:232  - Step 4: 正在生成 Embedding (Dense + Sparse)...
+2026-12-03 22:18:40.278 | INFO     | embedding_utils.py  :generate_embeddings:63   - 开始为1条文本生成混合向量嵌入
+2026-12-03 22:18:40.283 | INFO     | embedding_utils.py  :get_bge_m3_ef  :26   - 开始初始化BGE-M3模型
+2026-12-03 22:18:45.256 | SUCCESS  | embedding_utils.py  :get_bge_m3_ef  :44   - BGE-M3模型初始化成功，已开启原生L2归一化
+2026-12-03 22:18:47.313 | DEBUG    | embedding_utils.py  :generate_embeddings:69   - 模型编码完成，开始解析稀疏向量格式，共1条
+2026-12-03 22:18:47.317 | SUCCESS  | embedding_utils.py  :generate_embeddings:91   - 1条文本向量生成完成，格式已适配工业级使用
+2026-12-03 22:18:47.322 | INFO     | node_item_name_confirm.py:step_4_vectorize_and_query:234  - Step 4: 向量生成完成，开始 Milvus 搜索 (Collection: kb_item_names)
+2026-12-03 22:18:47.346 | INFO     | milvus_utils.py     :hybrid_search  :192  - Milvus混合搜索完成，集合[kb_item_names]共检索到1条结果
+2026-12-03 22:18:47.350 | DEBUG    | node_item_name_confirm.py:step_4_vectorize_and_query:272  - Step 4: 'H3C MER 系列路由器' 匹配项: H3CMER系列路由器 (Score: 0.8530)
+2026-12-03 22:18:47.353 | INFO     | node_item_name_confirm.py:step_4_vectorize_and_query:278  - Step 4: 商品 'H3C MER 系列路由器' 检索完成，找到 1 个匹配项
+2026-12-03 22:18:47.357 | INFO     | node_item_name_confirm.py:step_5_align_item_names:294  - Step 5: 开始对齐商品名 (Score Analysis)
+2026-12-03 22:18:47.361 | INFO     | node_item_name_confirm.py:step_5_align_item_names:312  - Step 5: 'H3C MER 系列路由器' Top匹配: H3CMER系列路由器(0.853)
+2026-12-03 22:18:47.365 | INFO     | node_item_name_confirm.py:step_5_align_item_names:322  - Step 5: 规则A命中 (Single High) -> 确认: H3CMER系列路由器
+2026-12-03 22:18:47.368 | INFO     | node_item_name_confirm.py:step_5_align_item_names:357  - Step 5: 对齐结果: {'confirmed_item_names': ['H3CMER系列路由器'], 'options': []}
+2026-12-03 22:18:47.374 | INFO     | node_item_name_confirm.py:step_6_check_confirmation:365  - Step 6: 检查确认状态并更新 State
+2026-12-03 22:18:47.377 | INFO     | node_item_name_confirm.py:step_6_check_confirmation:376  - Step 6: [分支A] 存在确认商品名: ['H3CMER系列路由器']
+2026-12-03 22:18:47.380 | INFO     | node_item_name_confirm.py:step_7_write_history:416  - Step 7: 写入会话历史
+2026-12-03 22:18:47.384 | INFO     | node_item_name_confirm.py:step_7_write_history:430  - Step 7: 更新用户消息 (ID: 6b117a3b2708d7d94dc33f9a)
+2026-12-03 22:18:47.390 | INFO     | node_item_name_confirm.py:node_item_name_confirm:516  - Node: 处理结束, Final State Item Names: ['H3CMER系列路由器']
+2026-12-03 22:18:47.402 | INFO     | node_web_search_mcp.py:node_web_search_mcp:77   - ---node_web_search_mcp 开始处理---
+2026-12-03 22:18:47.400 | INFO     | node_search_embedding_hyde.py:node_search_embedding_hyde:156  - ---HyDE (假设文档检索) 节点开始处理---
+2026-12-03 22:18:47.399 | INFO     | node_search_embedding.py:node_search_embedding:28   - ---search_milvus 开始处理---
+2026-12-03 22:18:47.412 | INFO     | node_search_embedding_hyde.py:node_search_embedding_hyde:171  - HyDE检索入参: query='请查询 H3C MER 系列路由器相关的官方安全公告，给出公告日期和官方链接；无法确认的内容请明确说明。', item_names=['H3CMER系列路由器']
+2026-12-03 22:18:47.409 | INFO     | node_web_search_mcp.py:node_web_search_mcp:94   - 启动异步 MCP 调用，Query: 请查询 H3C MER 系列路由器相关的官方安全公告，给出公告日期和官方链接；无法确认的内容请明确说明。
+2026-12-03 22:18:47.414 | INFO     | node_search_embedding.py:node_search_embedding:35   - 核心入参提取: query='请查询 H3C MER 系列路由器相关的官方安全公告，给出公告日期和官方链接；无法确认的内容请明确说明。', item_names=['H3CMER系列路由器']
+2026-12-03 22:18:47.423 | INFO     | node_search_embedding.py:node_search_embedding:38   - 开始为文本获取嵌入值: 请查询 H3C MER 系列路由器相关的官方安全公告，给出公告日期和官方链接；无法确认的内容请明确说...
+2026-12-03 22:18:47.419 | INFO     | node_search_embedding_hyde.py:node_search_embedding_hyde:176  - Step 1: 开始生成假设性文档 (HyDE Doc)...
+2026-12-03 22:18:47.426 | INFO     | embedding_utils.py  :generate_embeddings:63   - 开始为1条文本生成混合向量嵌入
+2026-12-03 22:18:47.430 | INFO     | node_search_embedding_hyde.py:step_1_create_hyde_doc:27   - Step 1: 开始生成假设性文档 (HyDE), Query: 请查询 H3C MER 系列路由器相关的官方安全公告，给出公告日期和官方链接；无法确认的内容请明确说明。
+2026-12-03 22:18:47.433 | DEBUG    | embedding_utils.py  :get_bge_m3_ef  :16   - BGE-M3模型单例已存在，直接返回实例
+2026-12-03 22:18:47.437 | INFO     | lm_utils.py         :get_llm_client :44   - [LLM客户端] 开始初始化新实例：模型=qwen3.8-flash，JSON模式=False
+2026-12-03 22:18:47.460 | INFO     | lm_utils.py         :get_llm_client :71   - [LLM客户端] 实例初始化成功并缓存：模型=qwen3.8-flash，JSON模式=False
+2026-12-03 22:18:47.470 | DEBUG    | load_prompt.py      :load_prompt    :25   - 提示词渲染成功，替换变量：['rewritten_query']
+2026-12-03 22:18:47.474 | DEBUG    | node_search_embedding_hyde.py:step_1_create_hyde_doc:34   - Step 1: Prompt加载成功, 长度: 185
+2026-12-03 22:18:47.430 | INFO     | node_web_search_mcp.py:mcp_call       :44   - [MCP] 正在连接百炼 WebSearch 服务: https://dashscope.aliyuncs.com/api/v1/mcps/WebSearch/mcp
+2026-12-03 22:18:47.788 | INFO     | node_web_search_mcp.py:mcp_call       :48   - [MCP] 连接成功，正在调用工具 'bailian_web_search' 查询: 请查询 H3C MER 系列路由器相关的官方安全公告，给出公告日期和官方链接；无法确认的内容请明确说明。
+2026-12-03 22:18:48.767 | DEBUG    | embedding_utils.py  :generate_embeddings:69   - 模型编码完成，开始解析稀疏向量格式，共1条
+2026-12-03 22:18:48.768 | SUCCESS  | embedding_utils.py  :generate_embeddings:91   - 1条文本向量生成完成，格式已适配工业级使用
+2026-12-03 22:18:48.772 | DEBUG    | node_search_embedding.py:node_search_embedding:46   - 向量生成成功: dense_dim=1024, sparse_len=23
+2026-12-03 22:18:48.775 | INFO     | node_search_embedding.py:node_search_embedding:51   - 正在连接到 Milvus 并准备集合 'kb_chunks'...
+2026-12-03 22:18:48.776 | INFO     | node_search_embedding.py:node_search_embedding:66   - 创建搜索请求过滤表达式: item_name in ["H3CMER系列路由器"]
+2026-12-03 22:18:48.780 | INFO     | node_search_embedding.py:node_search_embedding:77   - 开始执行 Milvus 混合检索...
+2026-12-03 22:18:48.832 | INFO     | milvus_utils.py     :hybrid_search  :192  - Milvus混合搜索完成，集合[kb_chunks]共检索到5条结果
+2026-12-03 22:18:48.836 | INFO     | node_search_embedding.py:node_search_embedding:91   - 节点 search_embedding 处理成功，检索到 5 条相关片段
+2026-12-03 22:18:48.844 | DEBUG    | node_search_embedding.py:node_search_embedding:93   - Top1 检索结果示例: {'chunk_id': 470860748073758601, 'distance': 0.8077690601348877, 'entity': {'content': '## 图2-5 功能向导\n\n![图2-5展示了H3C路由器Web管理界面的功能向导页，包含上网配置、行为、安全及维护等快捷入口。](http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/9f3c3a32fa8724ad48a2c9c681a1a3a9592fbcf6a34a1b628e67db2982e1a996.jpg)\n\n\n## 2.4 获取技术支持\n\n如果用户对产品存有疑问，可以通过本页签提供的联系方式联系我们。包括：\n\n• 热线电话\n\n• 客服邮箱\n\n• 知了社区\n\n• 微信公众号\n\n图2-6 技术支持\n\n\n## 系统信息\n\n技术支持\n\n新华三技术有限公司一直致力于为用户提供最优质的产品，如果您对产品存有疑问，请通过以下方式联系我们：\n\n• 热线电话： 400-810-0504\n\n客服邮箱：service@h3c.com\n\n知了社区：zhiliao.h3c.com\n\n微信公众号：\n\n![H3C微信公众号二维码](http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/45b6542d845a40cb93d6e4d21310c3b95d1cc9aa0127425ed01c16132040ca0c.jpg)\n', 'item_name': 'H3CMER系列路由器', 'chunk_id': 470860748073758601}}
+2026-12-03 22:18:49.353 | INFO     | node_web_search_mcp.py:mcp_call       :56   - [MCP] 工具调用完成，已获取返回结果
+2026-12-03 22:18:49.373 | INFO     | node_web_search_mcp.py:node_web_search_mcp:128  - MCP 返回原始页面数量: 5
+2026-12-03 22:18:49.376 | INFO     | node_web_search_mcp.py:node_web_search_mcp:150  - 结构化搜索结果数量: 5
+2026-12-03 22:18:49.381 | INFO     | node_web_search_mcp.py:node_web_search_mcp:160  - ---node_web_search_mcp 处理结束---
+2026-12-03 22:18:51.362 | INFO     | node_search_embedding_hyde.py:step_1_create_hyde_doc:40   - Step 1: 假设文档生成完成, 长度: 367 字符
+2026-12-03 22:18:51.364 | DEBUG    | node_search_embedding_hyde.py:step_1_create_hyde_doc:41   - Step 1: 文档预览: H3C MER系列路由器作为企业级网关设备，其安全维护遵循新华三集团统一的安全响应机制。官方安全公告...
+2026-12-03 22:18:51.369 | INFO     | node_search_embedding_hyde.py:node_search_embedding_hyde:178  - Step 1: 假设文档生成成功 (长度: 367)
+2026-12-03 22:18:51.371 | DEBUG    | node_search_embedding_hyde.py:node_search_embedding_hyde:179  - 假设文档预览: H3C MER系列路由器作为企业级网关设备，其安全维护遵循新华三集团统一的安全响应机制。官方安全公告均发布在“新华三集团技术支持中心”官网的“安全公告”栏目中。
+
+由于MER系列涵盖多个具体型号（如M...
+2026-12-03 22:18:51.373 | INFO     | node_search_embedding_hyde.py:node_search_embedding_hyde:187  - Step 2: 基于假设文档执行 Milvus 混合检索...
+2026-12-03 22:18:51.379 | INFO     | node_search_embedding_hyde.py:step_2_search_embedding_hyde:80   - Step 2: 拼接 Query + HyDE Doc, 总长度: 420
+2026-12-03 22:18:51.380 | INFO     | node_search_embedding_hyde.py:step_2_search_embedding_hyde:83   - Step 2: 正在生成混合向量 (Embedding)...
+2026-12-03 22:18:51.383 | INFO     | embedding_utils.py  :generate_embeddings:63   - 开始为1条文本生成混合向量嵌入
+2026-12-03 22:18:51.386 | DEBUG    | embedding_utils.py  :get_bge_m3_ef  :16   - BGE-M3模型单例已存在，直接返回实例
+2026-12-03 22:18:57.530 | DEBUG    | embedding_utils.py  :generate_embeddings:69   - 模型编码完成，开始解析稀疏向量格式，共1条
+2026-12-03 22:18:57.533 | SUCCESS  | embedding_utils.py  :generate_embeddings:91   - 1条文本向量生成完成，格式已适配工业级使用
+2026-12-03 22:18:57.537 | INFO     | node_search_embedding_hyde.py:step_2_search_embedding_hyde:92   - Step 2: 准备在集合 'kb_chunks' 中执行混合检索
+2026-12-03 22:18:57.540 | INFO     | node_search_embedding_hyde.py:step_2_search_embedding_hyde:100  - Step 2: 应用过滤条件: item_name in ["H3CMER系列路由器"]
+2026-12-03 22:18:57.544 | INFO     | node_search_embedding_hyde.py:step_2_search_embedding_hyde:119  - Step 2: 执行 Hybrid Search, Weights=(0.8, 0.2), TopK=5
+2026-12-03 22:18:57.562 | INFO     | milvus_utils.py     :hybrid_search  :192  - Milvus混合搜索完成，集合[kb_chunks]共检索到5条结果
+2026-12-03 22:18:57.564 | INFO     | node_search_embedding_hyde.py:step_2_search_embedding_hyde:131  - Step 2: 检索完成, 找到 5 个匹配切片
+2026-12-03 22:18:57.566 | INFO     | node_search_embedding_hyde.py:node_search_embedding_hyde:196  - Step 2: 检索完成，召回 5 条相关切片
+2026-12-03 22:18:57.571 | DEBUG    | node_search_embedding_hyde.py:node_search_embedding_hyde:203  - Top1 结果: Score=0.8272966146469116, Content='# H3C MER 系列路由器用户手册
+
+新华三技术有限公司...'
+2026-12-03 22:18:57.571 | INFO     | node_search_embedding_hyde.py:node_search_embedding_hyde:215  - ---HyDE 节点处理结束---
+2026-12-03 22:18:57.580 | INFO     | node_rrf.py         :node_rrf       :152  - ---RRF (倒数排名融合) 开始处理---
+2026-12-03 22:18:57.600 | INFO     | node_rrf.py         :node_rrf       :162  - RRF 输入统计: Embedding源=5条, HyDE源=5条
+2026-12-03 22:18:57.608 | DEBUG    | node_rrf.py         :node_rrf       :166  - Embedding源 chunk_ids (前5个): [470860748073758601, 470860748073758595, 470860748073758587, 470860748073758713, 470860748073758600]
+2026-12-03 22:18:57.611 | DEBUG    | node_rrf.py         :node_rrf       :168  - HyDE源 chunk_ids (前5个): [470860748073758587, 470860748073758601, 470860748073758595, 470860748073758600, 470860748073758740]
+2026-12-03 22:18:57.616 | INFO     | node_rerank.py      :node_rerank    :251  - ---Rerank (重排序) 节点开始处理---
+2026-12-03 22:18:57.623 | INFO     | node_rerank.py      :step_1_merge_docs:46   - Step 1: 开始合并文档 - 本地RRF源: 6条, 联网Web源: 5条
+2026-12-03 22:18:57.628 | INFO     | node_rerank.py      :step_1_merge_docs:108  - Step 1: 文档合并完成，共输出 11 条标准化文档
+2026-12-03 22:18:57.632 | INFO     | node_rerank.py      :step_2_rerank_docs:125  - Step 2: 开始重排序 (Rerank), 待排序文档数: 11
+2026-12-03 22:19:07.240 | INFO     | node_rerank.py      :step_2_rerank_docs:155  - Step 2: 正在计算相关性得分...
+2026-12-03 22:21:09.067 | INFO     | node_rerank.py      :step_3_topk    :229  - Step 3: 触发断崖截断 @ index=1 (Score -0.7232 -> -0.9223, Gap=0.1991)
+2026-12-03 22:21:09.069 | INFO     | node_rerank.py      :step_3_topk    :236  - Step 3: 截断完成，保留前 2 条文档 (TopK=2)
+2026-12-03 22:21:09.070 | DEBUG    | node_rerank.py      :step_3_topk    :240  - Step 3: Top3 文档预览: 470860748073758595(-0.668), Web(-0.723)
+2026-12-03 22:21:09.070 | INFO     | node_rerank.py      :node_rerank    :261  - Rerank 节点处理结束, 最终输出 2 条文档
+2026-12-03 22:21:09.072 | INFO     | node_answer_output.py:node_answer_output:368  - ---node_answer_output (答案生成) 节点开始处理---
+2026-12-03 22:21:09.077 | DEBUG    | load_prompt.py      :load_prompt    :25   - 提示词渲染成功，替换变量：['context', 'history', 'item_names', 'question']
+2026-12-03 22:21:09.077 | INFO     | node_answer_output.py:step_2_construct_prompt:198  - Prompt 组装完成：资料 1137 tokens（2 条候选），历史 4 tokens，总计约 1309 tokens
+2026-12-03 22:21:09.079 | INFO     | node_answer_output.py:step_3_generate_response:211  - ---Step 3: 开始生成回答 (LLM Generation)---
+2026-12-03 22:21:09.080 | DEBUG    | node_answer_output.py:step_3_generate_response:212  - 最终Prompt内容: 你是一个智能助手，请根据参考内容回答用户的问题。
+要求：
+1 尽量基于【参考内容】和【用户问题】 作答，不要编造不存在的事实。
+2 如果用户的问题需要通过图片来辅助说明（例如：外观、结构、接线、示意图等）,图片只能来自于本地切片文本中的图片，请在答案最后追加一个独立的图片区块，格式严格如下：
+【图片】
+<图片URL1>
+<图片URL2>
+（每行一个URL；如果没有合适图片则不要输出【图片】区块）
+
+【参考内容】
+[1] [local] [chunk_id=470860748073758595] [score=-0.6681] [title=H3CMER系列路由器]
+## 产品介绍
+
+H3C MER 系列路由器包括如下型号：
+
+MER3220
+
+MER5200
+
+MER8300
+
+![H3C MER系列路由器产品介绍及系统信息简介](http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/d36d9735f3c777bcd34d3e2416ff8c372fc87e56695923c088fdac6442acae32.jpg)
+
+
+## 说明
+
+设备机箱外观和安装方法请参见对应款型的安装指导或者硬件描述。
+
+
+## 2 系统信息
+
+
+## 2.1 简介
+
+系统信息将展示设备的运行情况，基本功能的配置向导和技术支持信息。
+
+
+## 2.2 查看系统信息
+
+
+## 2.2.1 CPU使用率和内存使用率
+
+
+## 1. 配置需求
+
+显示设备CPU使用率和内存使用率相关信息，包括：
+
+• CPU的当前使用率、平均使用率。
+
+• 内存的当前使用率、平均使用率。
+
+
+## 2. 配置步骤
+
+(1) 单击导航树中[系统信息]菜单项，进入系统信息显示页面。
+
+(2) 单击页面上方的“CPU使用率”区段或“内存使用率”区段，可查看CPU或内存的当前使用率、平均使用率。
+
+图2-1 CPU使用率和内存使用率  
+![**图2-1 CPU使用率和内存使用率**](http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/82f7a52217672261c2e721ce4c5c87f8f689b6f5e15a5633dcc3a93b0da645b3.jpg)
+
+[2] [web] [url=https://aiqicha.baidu.com/productdetail?pid=45692404695282&productId=347ccc48b0370809e3bdbc7926b5b464] [score=-0.7232] [title=新华三 H3C MER8300 多WAN口全千兆企业级VPN路由器 内置AC报价参数_华思特_厂家直销｜爱企查]
+华思特 深圳市华思特科技有限公司 已认领 广东省深圳市光明区 主营业务: 华为交换机 ,华为服务器 ,华为路由器 ,华为防火墙 ,华为无线ap ,机房建设工程 ,弱电综合布线 ,h3c交换机 ,h3c路由器 ,h3cac控制器 ,h3c无线ap ,h3c防火墙 ,戴尔服务器 ,联想服务器 ,安防监控系统 ,核心交换机 ,h3c控制器 ,机房建设 ,综合布线 ,监控系统 ,液晶显示屏 ,健康码人证一体机 企业档案 供应商品 联系企业 新华三 h3c mer8300多wan口全千兆企业级vpn路由器内置ac 价格 ¥ 4300.00 起订数 1台起批 发货地 广东深圳 咨询底价 产品服务 futurematrix s210-8t企业级交换机 8口千兆电口 web管理桌面式 ¥ 339.00 futurematrix s210-8p1t poe交换机供电 9口千兆电桌面式静音二层 ¥ 845.00 futurematrix s210-24p2sr千兆poe交换机 24口千兆电2口千兆光二层 ¥ 2697.00 futurematrix s210-24t4sr千兆级交换机 24口千兆电4口千兆光二层 ¥ 1256.00 futurematrix s210-24p4sr交换机二层 24口千兆电4口千兆光poe供电 ¥ 2444.00 ekitengine5773s-21室内双频ap千兆wifi7中小型企业办工智能天线 ¥ 902.00 ekitengine5776rs-x6无线室外ap wifi7双频接入点高密广场定向天线 ¥ 3304.00 5761rs-11企业ap无线室外千兆双频wifi6全定向天线 ¥ 3003.00 商品描述 价格说明 联系我们 咨询底价 品牌: h3c 包装清单: 原装 质保: 1年 发票: 提供 出货时间: 现货 是否支持一件代发: 是 带机量: 300-600 适用带宽: 2gbps ipsec加密性能: 2gbps ipsec vpn隧道数: 256 nat会话数: 50万 可管理mini ap数量: 500 con: 1 micro sd卡槽: 1个 usb2.0: 1个 硬盘槽: 1个 wan以太口: 4ge(2combo)+2sfp lan以太口: 4ge(可全部切换为wan) 最大功耗: 45w ac电源额定范围: 100～240v 50/60hz 外形尺寸(w×d×h,mm): 440×360×43.6 环境温度: 0～45℃ 环境相对湿度: 5～95%(不结露) 价格说明 价格:商品在平台的展示标价,具体的成交价格可能因商品参加活动等情况发生变化,也可能随着购买数量不同或所选规格不同而发生变化,如用户与商家线下达成协议,以线下协议的结算价格为准.[] 特别提示:商品详情页中(含主图)以文字或者图片形式标注的抢购价等价格可能是在特定活动时段下的价格,商品的具体价格以您与商家联系后协商达成的实际成交价格为准;如您发现活动商品价格或活动信息有异常,建议购买前先咨询商家. 联系我们 联系企业 联系方式 企业名称: 深圳市华思特科技有限公司 企业邮箱: yushan.sun@fastzn.com 企业网站: www.fastchina.net 联系地址 公司地址: 深圳市光明区马田街道合水口社区中粮云景广场第1栋1707 咨询底价
+
+【历史对话】
+无历史对话
+
+【相关商品/实体】
+H3CMER系列路由器
+
+【用户问题】
+请查询 H3C MER 系列路由器相关的官方安全公告，给出公告日期和官方链接；无法确认的内容请明确说明。
+
+请回答：
+2026-12-03 22:21:09.080 | DEBUG    | lm_utils.py         :get_llm_client :36   - [LLM客户端] 缓存命中，直接返回实例：模型=qwen3.8-flash，JSON模式=False
+2026-12-03 22:21:09.082 | INFO     | node_answer_output.py:step_3_generate_response:224  - 模式: 流式输出 (Streaming), Session: sess-or40o4hkv0fmx61ra4i
+2026-12-03 22:21:11.040 | INFO     | node_answer_output.py:step_3_generate_response:235  - 流式输出完成，总长度: 240
+2026-12-03 22:21:11.044 | INFO     | node_answer_output.py:_extract_images_from_docs:291  - 开始提取图片，待处理文档数: 2
+2026-12-03 22:21:11.049 | DEBUG    | node_answer_output.py:_extract_images_from_docs:317  - 文档[0] 正文发现 Markdown 图片: http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/d36d9735f3c777bcd34d3e2416ff8c372fc87e56695923c088fdac6442acae32.jpg
+2026-12-03 22:21:11.055 | DEBUG    | node_answer_output.py:_extract_images_from_docs:317  - 文档[0] 正文发现 Markdown 图片: http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/82f7a52217672261c2e721ce4c5c87f8f689b6f5e15a5633dcc3a93b0da645b3.jpg
+2026-12-03 22:21:11.055 | INFO     | node_answer_output.py:_extract_images_from_docs:321  - 图片提取完成，共找到 2 张唯一图片: ['http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/d36d9735f3c777bcd34d3e2416ff8c372fc87e56695923c088fdac6442acae32.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/82f7a52217672261c2e721ce4c5c87f8f689b6f5e15a5633dcc3a93b0da645b3.jpg']
+2026-12-03 22:21:11.056 | INFO     | node_answer_output.py:node_answer_output:387  - ---写入MongoDB历史记录---
+2026-12-03 22:21:11.062 | INFO     | node_answer_output.py:node_answer_output:393  - ---发送 final 事件---图片为：['http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/d36d9735f3c777bcd34d3e2416ff8c372fc87e56695923c088fdac6442acae32.jpg', 'http://192.168.10.150:9000/knowledge-base-filesimages/H3CMER系列路由器用户手册-R0821-6W105-整本手册/82f7a52217672261c2e721ce4c5c87f8f689b6f5e15a5633dcc3a93b0da645b3.jpg']
+2026-12-03 22:21:11.064 | INFO     | node_answer_output.py:node_answer_output:405  - ---node_answer_output 节点处理结束---
